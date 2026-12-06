@@ -57,3 +57,9 @@ def test_streamlit_app_renders_and_updates_on_interaction() -> None:
     at.button(key="preset_holiday").click().run()
     assert not at.exception
     assert at.metric[3].value in {"Low", "Moderate"}
+
+    # Verify footer copyright attribution & working footer navigation link
+    assert any("Prasanna Nadrajan R" in c.value and "©" in c.value for c in at.caption)
+    at.button(key="footer_nav_comp").click().run()
+    assert not at.exception
+    assert at.session_state["main_tabs"] == ":material/analytics: Model comparison & tuning"

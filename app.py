@@ -12,6 +12,7 @@ import pandas as pd
 import streamlit as st
 from src.config import (
     ARTIFACTS_DIR,
+    DOCS_DIR,
     HUM_SCALE_PCT,
     TEMP_SCALE_C,
     TEST_END_DATE,
@@ -193,6 +194,21 @@ st.session_state.setdefault("date_picker_widget", dt.date(2012, 12, 12))
 
 def _set_forecast_date(target_date: dt.date) -> None:
     st.session_state["date_picker_widget"] = target_date
+
+
+def _switch_tab(tab_label: str) -> None:
+    st.session_state["main_tabs"] = tab_label
+
+
+@st.dialog("Project documentation", width="large", icon=":material/menu_book:")
+def open_doc_dialog(title: str, filename: str) -> None:
+    """Display project write-up or walkthrough inside a clean native modal."""
+    st.subheader(title, anchor=False)
+    doc_path = DOCS_DIR / filename
+    if doc_path.exists():
+        st.markdown(doc_path.read_text(encoding="utf-8"))
+    else:
+        st.warning(f"Documentation file not found: {filename}")
 
 
 with st.sidebar:
@@ -867,3 +883,71 @@ if tab_audit.open:
             hide_index=True,
             alt="Per-day 28-day counterfactual perturbation validation results showing cited driver size versus actual model shift",
         )
+
+st.divider()
+with st.container(border=True):
+    foot_top_l, foot_top_r = st.columns([1.2, 1.8], vertical_alignment="center")
+    with foot_top_l:
+        st.markdown("**:material/pedal_bike: Bike-Share Demand Planner**")
+        st.caption(
+            "Rolling 24-hour-ahead forecasts & model-faithful explanations on the UCI Capital Bikeshare dataset (2011–2012)."
+        )
+    with foot_top_r, st.container(horizontal=True, horizontal_alignment="right"):
+        st.button(
+            "Daily forecast",
+            key="footer_nav_daily",
+            type="tertiary",
+            icon=":material/calendar_month:",
+            on_click=_switch_tab,
+            args=(":material/calendar_month: Daily forecast & explanations",),
+        )
+        st.button(
+            "Model comparison",
+            key="footer_nav_comp",
+            type="tertiary",
+            icon=":material/analytics:",
+            on_click=_switch_tab,
+            args=(":material/analytics: Model comparison & tuning",),
+        )
+        st.button(
+            "Explanation & leakage audit",
+            key="footer_nav_audit",
+            type="tertiary",
+            icon=":material/verified:",
+            on_click=_switch_tab,
+            args=(":material/verified: Explanation check & leakage audit",),
+        )
+        if st.button(
+            "Technical write-up",
+            key="footer_doc_tech",
+            type="tertiary",
+            icon=":material/description:",
+        ):
+            open_doc_dialog("Technical A–Z Overview", "writeup_technical.md")
+        if st.button(
+            "Operations guide",
+            key="footer_doc_nontech",
+            type="tertiary",
+            icon=":material/menu_book:",
+        ):
+            open_doc_dialog("Plain-English Operations Guide", "writeup_non_technical.md")
+        if st.button(
+            "Walkthrough & Q&A",
+            key="footer_doc_walk",
+            type="tertiary",
+            icon=":material/help_outline:",
+        ):
+            open_doc_dialog("Dashboard & Code Walkthrough", "dashboard_and_code_walkthrough.md")
+
+    foot_bot_l, foot_bot_r = st.columns([1.4, 1.0], vertical_alignment="center")
+    foot_bot_l.caption(
+        "Open-source CPU stack: LightGBM · TreeSHAP · Prophet · Chronos-Bolt · Apache ECharts · Streamlit",
+        wrap=False,
+        width="stretch",
+    )
+    foot_bot_r.caption(
+        "© Prasanna Nadrajan R · 2026",
+        text_alignment="right",
+        wrap=False,
+        width="stretch",
+    )
