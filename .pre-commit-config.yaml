@@ -5,10 +5,11 @@ repos:
       - id: trailing-whitespace
         exclude: ^(archive/|Bike Share Demand Planner\.txt$|uv\.lock$)
       - id: end-of-file-fixer
-        exclude: ^(archive/|Bike Share Demand Planner\.txt$|uv\.lock$)
+        exclude: ^(archive/|Bike Share Demand Planner\.txt$|uv\.lock$|\.devcontainer/)
       - id: check-yaml
       - id: check-toml
       - id: check-json
+        exclude: ^\.devcontainer/
       - id: check-merge-conflict
       - id: check-added-large-files
         args: ["--maxkb=4000"]
