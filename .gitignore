@@ -1,0 +1,35 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo
+
+# Local caches / logs / large raw binaries
+*.log
+.cache/
+.agents/
+huggingface_cache/
+archive.zip
+*.mp4
+*.mov
+*.mkv
+
+# Keep lightweight serialized evaluation artifacts, ignore temp files
+artifacts/*.tmp
+# Streamlit agent skills (environment-specific symlinks)
+.agents/skills/developing-with-streamlit
+.claude/skills/developing-with-streamlit

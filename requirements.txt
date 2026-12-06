@@ -1,0 +1,24 @@
+# Core data & ML
+pandas>=2.2.0,<3.0.0
+numpy>=1.26.4,<2.3.0
+scikit-learn>=1.5.0
+scipy>=1.13.0
+lightgbm>=4.5.0
+xgboost>=2.1.0
+shap>=0.46.0
+joblib>=1.4.0
+
+# Time-series models (classical & pretrained foundation)
+prophet>=1.1.6
+chronos-forecasting>=1.4.0
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.4.0
+
+# Web app & visualization
+streamlit>=1.40.0
+plotly>=5.24.0
+
+# Testing & code quality
+pytest>=8.3.0
+ruff>=0.8.4
+pre-commit>=4.0.0
