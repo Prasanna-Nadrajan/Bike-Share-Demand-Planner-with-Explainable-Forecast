@@ -159,21 +159,22 @@ def assess_day_uncertainty(
             f"Extended rain or snow is forecasted ({precip_hours} hours of precipitation; "
             f"occurred in only {pct:.1f}% of historical hours), making rider turnout harder to pin down."
         )
-        risk += 2 if precip_hours >= 6 else 1
+        risk += 2 if precip_hours >= 8 else 1
 
     # 4. Unusual temperature or high wind for the season
     temp_p05 = float(train_stats["temp_p05_by_month"].get(mnth, 0.15))
     wind_p95 = float(train_stats["wind_p95"])
+    mean_fcst_wind = float(day_df["fcst_windspeed"].mean())
     if mean_fcst_temp < temp_p05:
         reasons.append(
             f"Unusually cold forecast for this time of year (daily average around "
             f"{mean_fcst_temp * TEMP_SCALE_C:.0f}°C), near the coldest 5% of historical days."
         )
         risk += 1
-    if max_fcst_wind > wind_p95:
+    if mean_fcst_wind > wind_p95 or max_fcst_wind >= 0.52:
         reasons.append(
             f"Strong gusts forecasted (up to {max_fcst_wind * WINDSPEED_SCALE_KMH:.0f} km/h, "
-            f"top 5% windiest historical conditions)."
+            f"windiest historical tier)."
         )
         risk += 1
     if mean_fcst_hum * HUM_SCALE_PCT >= 88.0 and precip_hours < 3:
@@ -200,7 +201,7 @@ def assess_day_uncertainty(
 
     # 6. Wide prediction band or model blind spots
     rel_width = (day_high - day_low) / max(pred_total, 200.0)
-    if rel_width > 0.65:
+    if rel_width > 1.05:
         reasons.append(
             f"Wide uncertainty range ({day_low:,.0f} to {day_high:,.0f} daily rentals) reflects "
             f"higher hour-to-hour volatility."

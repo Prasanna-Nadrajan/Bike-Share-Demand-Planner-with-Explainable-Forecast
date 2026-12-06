@@ -12,7 +12,11 @@ from sklearn.metrics import mean_absolute_error, root_mean_squared_error
 
 from src.config import ARTIFACTS_DIR, CV_FOLDS, TEST_START_DATE
 from src.data_loader import load_hourly_grid
-from src.evaluate import compute_forecast_metrics, evaluate_models_on_test
+from src.evaluate import (
+    compute_forecast_metrics,
+    compute_regime_comparison,
+    evaluate_models_on_test,
+)
 from src.explainability import (
     ComparableReferenceBuilder,
     explain_baseline_day,
@@ -162,6 +166,7 @@ def run_all() -> None:
     # Weather regime ablation on LightGBM (Persistence vs Day-Ahead Forecast vs Oracle)
     print("[6/7] Running 3-regime weather sensitivity ablation...")
     weather_rows: list[dict[str, Any]] = []
+    oracle_pred_df: pd.DataFrame | None = None
     for regime in ("persistence", "forecast", "oracle"):
         df_reg = build_feature_matrix(build_weather_regime(grid, regime=regime))
         reg_train = df_reg[df_reg["dteday"] < TEST_START_DATE]
@@ -172,7 +177,22 @@ def run_all() -> None:
         fcst = m.predict_rolling(df_reg, test_dates)
         mets = compute_forecast_metrics(reg_test_truth, fcst.df, observed_only=True)
         weather_rows.append({"weather_regime": regime, **mets})
+        if regime == "oracle":
+            oracle_pred_df = fcst.df[["dteday", "hr", "y_pred"]].rename(
+                columns={"y_pred": "y_oracle"}
+            )
     weather_ablation_df = pd.DataFrame(weather_rows)
+
+    regime_comparison_df = compute_regime_comparison(
+        test_df=test_df,
+        predictions=predictions,
+        model_labels={
+            "lightgbm": lgbm_model.display_name,
+            "baseline": baseline_model.display_name,
+            "prophet": prophet_model.display_name,
+            "chronos_bolt": chronos_model.display_name,
+        },
+    )
 
     print("[7/7] Generating faithful explanations, recommendations, and counterfactual audit...")
     train_stats = compute_training_regime_stats(train_df)
@@ -227,6 +247,9 @@ def run_all() -> None:
     comparison_df.to_csv(ARTIFACTS_DIR / "model_comparison.csv", index=False)
     tuning_df.to_csv(ARTIFACTS_DIR / "tuning_results.csv", index=False)
     weather_ablation_df.to_csv(ARTIFACTS_DIR / "weather_ablation.csv", index=False)
+    regime_comparison_df.to_csv(ARTIFACTS_DIR / "regime_comparison.csv", index=False)
+    if oracle_pred_df is not None:
+        oracle_pred_df.to_csv(ARTIFACTS_DIR / "oracle_diagnostics.csv", index=False)
 
     with open(ARTIFACTS_DIR / "explanations.json", "w") as f:
         json.dump(explanations_payload, f, indent=2)

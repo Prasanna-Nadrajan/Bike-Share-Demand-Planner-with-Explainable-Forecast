@@ -79,3 +79,51 @@ def evaluate_models_on_test(
 
     summary_df = pd.DataFrame(summary_rows).sort_values("mae").reset_index(drop=True)
     return summary_df, predictions
+
+
+def compute_regime_comparison(
+    test_df: pd.DataFrame,
+    predictions: dict[str, ForecastPrediction],
+    model_labels: dict[str, str],
+) -> pd.DataFrame:
+    """Compare model accuracy separately on Normal days vs Unusual (Holiday/Wet) days."""
+    daily_flags = test_df.groupby("dteday", as_index=False).agg(
+        holiday=("holiday", "max"),
+        hol_before=("is_day_before_holiday", "max"),
+        hol_after=("is_day_after_holiday", "max"),
+        obs_precip_hrs=("weathersit", lambda s: int((s >= 3).sum())),
+    )
+    unusual_dates = set(
+        daily_flags.loc[
+            (daily_flags["holiday"] == 1)
+            | (daily_flags["hol_before"] == 1)
+            | (daily_flags["hol_after"] == 1)
+            | (daily_flags["obs_precip_hrs"] >= 3),
+            "dteday",
+        ]
+    )
+
+    rows: list[dict[str, Any]] = []
+    for m_id, fcst in predictions.items():
+        for regime_name, is_unusual in (
+            ("Normal Days", False),
+            ("Unusual Days (Holidays / Rain)", True),
+        ):
+            sub_truth = test_df[
+                test_df["dteday"].isin(unusual_dates)
+                if is_unusual
+                else ~test_df["dteday"].isin(unusual_dates)
+            ]
+            mets = compute_forecast_metrics(sub_truth, fcst.df, observed_only=True)
+            rows.append(
+                {
+                    "model_id": m_id,
+                    "model_name": model_labels.get(m_id, m_id),
+                    "day_regime": regime_name,
+                    "n_days": int(sub_truth["dteday"].nunique()),
+                    "mae": mets["mae"],
+                    "rmse": mets["rmse"],
+                    "daily_mae": mets["daily_mae"],
+                }
+            )
+    return pd.DataFrame(rows)
