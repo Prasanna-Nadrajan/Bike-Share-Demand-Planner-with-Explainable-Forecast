@@ -1,24 +1,24 @@
 dimension,setting,cv_mae,cv_rmse,cv_seconds
-Training Window & Recency,Last 90 days,59.38,93.82,0.75
-Training Window & Recency,Last 180 days,54.05,86.63,1.24
-Training Window & Recency,Last 365 days,61.52,97.46,1.44
-Training Window & Recency,Full history (unweighted),57.29,90.43,1.46
-Training Window & Recency,Full history + 365d half-life,53.46,83.3,1.52
-Training Window & Recency,Full history + 180d half-life,49.87,78.09,1.74
-Feature / Lag Set,Calendar + Forecast Weather only (no lags),61.39,99.62,1.24
-Feature / Lag Set,"+ Basic Lags (24h, 168h)",65.37,106.54,1.38
-Feature / Lag Set,"+ Full Causal Lags, Origin State & Worktype 4w",49.87,78.09,1.84
-Tree Depth & Leaves,"Shallow (leaves=15, depth=5, min_child=30)",51.25,81.16,1.06
-Tree Depth & Leaves,"Balanced (leaves=31, depth=7, min_child=20)",49.87,78.09,1.68
-Tree Depth & Leaves,"Richer (leaves=63, depth=9, min_child=15)",52.88,82.36,3.83
-Tree Depth & Leaves,"Deep (leaves=127, depth=-1, min_child=10)",53.28,82.58,6.67
-Loss Objective & Transform,Raw counts (L2 / MSE),49.59,76.85,1.67
-Loss Objective & Transform,Raw counts (L1 / MAE),49.78,77.88,2.89
-Loss Objective & Transform,log1p(cnt) + L2,49.87,78.09,3.25
-Loss Objective & Transform,Poisson count regression,48.77,76.24,2.39
-Prophet Changepoint Prior,changepoint_prior_scale=0.01 (365d),75.56,100.26,2.78
-Prophet Changepoint Prior,changepoint_prior_scale=0.05 (365d),75.99,100.66,2.09
-Prophet Changepoint Prior,changepoint_prior_scale=0.2 (365d),76.44,101.07,2.09
-Chronos-Bolt Context Window,context_length=168h (7d),55.75,90.48,0.26
-Chronos-Bolt Context Window,context_length=512h (21d),45.81,77.91,0.43
-Chronos-Bolt Context Window,context_length=1024h (42d),45.85,76.93,0.61
+Training Window & Recency,Last 90 days,59.38,93.82,0.97
+Training Window & Recency,Last 180 days,54.05,86.63,0.97
+Training Window & Recency,Last 365 days,61.52,97.46,1.52
+Training Window & Recency,Full history (unweighted),57.29,90.43,1.49
+Training Window & Recency,Full history + 365d half-life,53.46,83.3,1.97
+Training Window & Recency,Full history + 180d half-life,49.87,78.09,1.66
+Feature / Lag Set,Calendar + Forecast Weather only (no lags),61.39,99.62,1.47
+Feature / Lag Set,"+ Basic Lags (24h, 168h)",65.37,106.54,1.55
+Feature / Lag Set,"+ Full Causal Lags, Origin State & Worktype 4w",49.87,78.09,1.59
+Tree Depth & Leaves,"Shallow (leaves=15, depth=5, min_child=30)",51.25,81.16,1.27
+Tree Depth & Leaves,"Balanced (leaves=31, depth=7, min_child=20)",49.87,78.09,1.78
+Tree Depth & Leaves,"Richer (leaves=63, depth=9, min_child=15)",52.88,82.36,3.17
+Tree Depth & Leaves,"Deep (leaves=127, depth=-1, min_child=10)",53.28,82.58,5.62
+Loss Objective & Transform,Raw counts (L2 / MSE),49.59,76.85,1.84
+Loss Objective & Transform,Raw counts (L1 / MAE),49.78,77.88,3.14
+Loss Objective & Transform,log1p(cnt) + L2,49.87,78.09,1.69
+Loss Objective & Transform,Poisson count regression,48.77,76.24,1.97
+Prophet Changepoint Prior,changepoint_prior_scale=0.01 (365d),75.56,100.26,2.77
+Prophet Changepoint Prior,changepoint_prior_scale=0.05 (365d),75.99,100.66,1.97
+Prophet Changepoint Prior,changepoint_prior_scale=0.2 (365d),76.44,101.07,2.26
+Chronos-Bolt Context Window,context_length=168h (7d),55.75,90.48,0.46
+Chronos-Bolt Context Window,context_length=512h (21d),45.81,77.91,0.41
+Chronos-Bolt Context Window,context_length=1024h (42d),45.85,76.93,0.66

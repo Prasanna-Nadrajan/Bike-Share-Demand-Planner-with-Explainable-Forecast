@@ -1,0 +1,9 @@
+model_id,model_name,day_regime,n_days,mae,rmse,daily_mae
+baseline,Same Hour Last Week (Baseline),Normal Days,18,47.25,78.98,902.6
+baseline,Same Hour Last Week (Baseline),Unusual Days (Holidays / Rain),10,91.24,151.17,2100.0
+prophet,Prophet (Classical Time Series),Normal Days,18,53.91,86.07,796.9
+prophet,Prophet (Classical Time Series),Unusual Days (Holidays / Rain),10,65.52,109.07,1086.0
+chronos_bolt,Chronos-Bolt (Pretrained Foundation TS),Normal Days,18,32.26,50.76,587.8
+chronos_bolt,Chronos-Bolt (Pretrained Foundation TS),Unusual Days (Holidays / Rain),10,44.1,69.49,888.5
+lightgbm,Tuned LightGBM (Causal Features),Normal Days,18,32.36,51.67,550.4
+lightgbm,Tuned LightGBM (Causal Features),Unusual Days (Holidays / Rain),10,35.41,55.19,617.8

@@ -9,14 +9,14 @@
       "comparable_day_total": 5638.256350040436,
       "delta_vs_comparable": 232.3986176521248,
       "uncertainty": {
-        "level": "Moderate",
-        "risk_score": 1,
+        "level": "High",
+        "risk_score": 0,
         "day_low": 3873.9597041304496,
         "day_high": 7731.264015317322,
         "reasons": [
-          "Wide uncertainty range (3,874 to 7,731 daily rentals) reflects higher hour-to-hour volatility."
+          "Standard seasonal weather and normal workweek/weekend schedule well-represented in history."
         ],
-        "summary_sentence": "Moderate forecast reliability (3,874\u20137,731 expected range): Wide uncertainty range (3,874 to 7,731 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "High forecast reliability (3,874\u20137,731 expected range): conditions match common patterns in the two-year historical log."
       },
       "day_drivers": [
         {
@@ -154,7 +154,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~619 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~624 rentals). Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~619 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~624 rentals)."
       }
     },
     "baseline": {
@@ -263,14 +263,14 @@
       "comparable_day_total": 5795.0,
       "delta_vs_comparable": -101.96813312481027,
       "uncertainty": {
-        "level": "Moderate",
-        "risk_score": 1,
-        "day_low": 3714.9833162947634,
-        "day_high": 8199.338265109147,
+        "level": "High",
+        "risk_score": 0,
+        "day_low": 3716.8533292835937,
+        "day_high": 8172.594525664543,
         "reasons": [
-          "Wide uncertainty range (3,715 to 8,199 daily rentals) reflects higher hour-to-hour volatility."
+          "Standard seasonal weather and normal workweek/weekend schedule well-represented in history."
         ],
-        "summary_sentence": "Moderate forecast reliability (3,715\u20138,199 expected range): Wide uncertainty range (3,715 to 8,199 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "High forecast reliability (3,717\u20138,173 expected range): conditions match common patterns in the two-year historical log."
       },
       "day_drivers": [
         {
@@ -298,8 +298,8 @@
           "hr": 17,
           "hour_label": "5:00 PM",
           "expected_rentals": 632.4801118343491,
-          "low_rentals": 523.3244435387065,
-          "high_rentals": 732.0033450358823,
+          "low_rentals": 527.2407296224504,
+          "high_rentals": 730.9400948782627,
           "comparable_typical": 719.5,
           "delta_vs_comparable": -87.01988816565085,
           "within_day_lift": 364.7753635176281,
@@ -323,8 +323,8 @@
           "hr": 18,
           "hour_label": "6:00 PM",
           "expected_rentals": 615.7356400727012,
-          "low_rentals": 508.08004964802353,
-          "high_rentals": 720.6639661738145,
+          "low_rentals": 520.7315676127856,
+          "high_rentals": 716.5497603067263,
           "comparable_typical": 710.0,
           "delta_vs_comparable": -94.26435992729876,
           "within_day_lift": 361.3863705901935,
@@ -348,8 +348,8 @@
           "hr": 8,
           "hour_label": "8:00 AM",
           "expected_rentals": 550.0138690460647,
-          "low_rentals": 437.1450433987296,
-          "high_rentals": 650.800830388179,
+          "low_rentals": 434.0190858933113,
+          "high_rentals": 656.4811990780714,
           "comparable_typical": 615.5,
           "delta_vs_comparable": -65.48613095393534,
           "within_day_lift": 339.1856571934605,
@@ -372,7 +372,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~550 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~632 rentals). Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~550 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~632 rentals)."
       }
     },
     "chronos_bolt": {
@@ -483,16 +483,14 @@
       "comparable_day_total": 5971.86577796936,
       "delta_vs_comparable": -415.26971530593437,
       "uncertainty": {
-        "level": "Low",
-        "risk_score": 4,
+        "level": "Moderate",
+        "risk_score": 1,
         "day_low": 3056.9230291414306,
         "day_high": 8072.804747172887,
         "reasons": [
-          "Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Strong gusts forecasted (up to 34 km/h, top 5% windiest historical conditions).",
-          "Wide uncertainty range (3,057 to 8,073 daily rentals) reflects higher hour-to-hour volatility."
+          "Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
         ],
-        "summary_sentence": "Lower forecast reliability (3,057\u20138,073 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Strong gusts forecasted (up to 34 km/h, top 5% windiest historical conditions)."
+        "summary_sentence": "Moderate forecast reliability (3,057\u20138,073 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
       },
       "day_drivers": [
         {
@@ -636,7 +634,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~570 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~536 rentals). Wet weather expected roughly 6:00 AM\u201311:00 AM; keep extra fleet capacity near covered transit stops rather than recreational parks. Because confidence is Low today, hold one flexible float van and check 7:00\u20139:00 AM live dock utilization before committing afternoon redistribution."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~570 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~536 rentals). Wet weather expected roughly 6:00 AM\u201311:00 AM; keep extra fleet capacity near covered transit stops rather than recreational parks. Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
       }
     },
     "baseline": {
@@ -649,16 +647,14 @@
       "delta_vs_comparable": -951.0,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 6,
+        "risk_score": 3,
         "day_low": 2985.038664443494,
         "day_high": 7598.464732303331,
         "reasons": [
           "Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Strong gusts forecasted (up to 34 km/h, top 5% windiest historical conditions).",
-          "Wide uncertainty range (2,985 to 7,598 daily rentals) reflects higher hour-to-hour volatility.",
           "Model blind spot: the repeat-last-week rule ignores tomorrow's holiday status and weather changes."
         ],
-        "summary_sentence": "Lower forecast reliability (2,985\u20137,598 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Strong gusts forecasted (up to 34 km/h, top 5% windiest historical conditions)."
+        "summary_sentence": "Lower forecast reliability (2,985\u20137,598 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Model blind spot: the repeat-last-week rule ignores tomorrow's holiday status and weather changes."
       },
       "day_drivers": [
         {
@@ -748,16 +744,14 @@
       "comparable_day_total": 6211.0,
       "delta_vs_comparable": -417.20920592699076,
       "uncertainty": {
-        "level": "Low",
-        "risk_score": 4,
-        "day_low": 3571.5110341084173,
-        "day_high": 8255.04842403567,
+        "level": "Moderate",
+        "risk_score": 1,
+        "day_low": 3533.95384881381,
+        "day_high": 8315.640158167284,
         "reasons": [
-          "Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Strong gusts forecasted (up to 34 km/h, top 5% windiest historical conditions).",
-          "Wide uncertainty range (3,572 to 8,255 daily rentals) reflects higher hour-to-hour volatility."
+          "Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
         ],
-        "summary_sentence": "Lower forecast reliability (3,572\u20138,255 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Strong gusts forecasted (up to 34 km/h, top 5% windiest historical conditions)."
+        "summary_sentence": "Moderate forecast reliability (3,534\u20138,316 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
       },
       "day_drivers": [
         {
@@ -791,8 +785,8 @@
           "hr": 17,
           "hour_label": "5:00 PM",
           "expected_rentals": 643.8607868516724,
-          "low_rentals": 543.7498806187411,
-          "high_rentals": 749.3779136137705,
+          "low_rentals": 542.0695512554668,
+          "high_rentals": 747.9218377189677,
           "comparable_typical": 729.0,
           "delta_vs_comparable": -85.1392131483276,
           "within_day_lift": 364.77536351941814,
@@ -816,8 +810,8 @@
           "hr": 18,
           "hour_label": "6:00 PM",
           "expected_rentals": 616.525464402548,
-          "low_rentals": 511.3704864920179,
-          "high_rentals": 718.1088446714076,
+          "low_rentals": 503.32597124612647,
+          "high_rentals": 717.339986700782,
           "comparable_typical": 709.0,
           "delta_vs_comparable": -92.47453559745202,
           "within_day_lift": 361.38637058714517,
@@ -841,8 +835,8 @@
           "hr": 8,
           "hour_label": "8:00 AM",
           "expected_rentals": 520.0921338010395,
-          "low_rentals": 420.76192437276745,
-          "high_rentals": 625.1549852099668,
+          "low_rentals": 416.87214481835656,
+          "high_rentals": 620.016411533405,
           "comparable_typical": 668.0,
           "delta_vs_comparable": -147.9078661989605,
           "within_day_lift": 339.1856571959767,
@@ -865,7 +859,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~520 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~644 rentals). Wet weather expected roughly 6:00 AM\u201311:00 AM; keep extra fleet capacity near covered transit stops rather than recreational parks. Because confidence is Low today, hold one flexible float van and check 7:00\u20139:00 AM live dock utilization before committing afternoon redistribution."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~520 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~644 rentals). Wet weather expected roughly 6:00 AM\u201311:00 AM; keep extra fleet capacity near covered transit stops rather than recreational parks. Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
       }
     },
     "chronos_bolt": {
@@ -878,15 +872,14 @@
       "delta_vs_comparable": 90.04939270019531,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 5,
+        "risk_score": 3,
         "day_low": 5033.84228515625,
         "day_high": 7486.72119140625,
         "reasons": [
           "Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Strong gusts forecasted (up to 34 km/h, top 5% windiest historical conditions).",
           "Model blind spot: this univariate time-series model does not observe tomorrow's weather forecast or holiday flag."
         ],
-        "summary_sentence": "Lower forecast reliability (5,034\u20137,487 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Strong gusts forecasted (up to 34 km/h, top 5% windiest historical conditions)."
+        "summary_sentence": "Lower forecast reliability (5,034\u20137,487 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Model blind spot: this univariate time-series model does not observe tomorrow's weather forecast or holiday flag."
       },
       "day_drivers": [
         {
@@ -978,15 +971,14 @@
       "comparable_day_total": 6171.951317310333,
       "delta_vs_comparable": -1032.1104701251734,
       "uncertainty": {
-        "level": "Low",
-        "risk_score": 2,
+        "level": "Moderate",
+        "risk_score": 1,
         "day_low": 3041.601897262348,
         "day_high": 7100.3101374203825,
         "reasons": [
-          "Unusually cold forecast for this time of year (daily average around 9\u00b0C), near the coldest 5% of historical days.",
-          "Wide uncertainty range (3,042 to 7,100 daily rentals) reflects higher hour-to-hour volatility."
+          "Unusually cold forecast for this time of year (daily average around 9\u00b0C), near the coldest 5% of historical days."
         ],
-        "summary_sentence": "Lower forecast reliability (3,042\u20137,100 expected range): Unusually cold forecast for this time of year (daily average around 9\u00b0C), near the coldest 5% of historical days. Wide uncertainty range (3,042 to 7,100 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Moderate forecast reliability (3,042\u20137,100 expected range): Unusually cold forecast for this time of year (daily average around 9\u00b0C), near the coldest 5% of historical days."
       },
       "day_drivers": [
         {
@@ -1130,7 +1122,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~595 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~569 rentals). Because confidence is Low today, hold one flexible float van and check 7:00\u20139:00 AM live dock utilization before committing afternoon redistribution."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~595 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~569 rentals). Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
       }
     },
     "baseline": {
@@ -1143,15 +1135,14 @@
       "delta_vs_comparable": -1242.0,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 4,
+        "risk_score": 3,
         "day_low": 3033.4566653393567,
         "day_high": 7661.464732303331,
         "reasons": [
           "Unusually cold forecast for this time of year (daily average around 9\u00b0C), near the coldest 5% of historical days.",
-          "Wide uncertainty range (3,033 to 7,661 daily rentals) reflects higher hour-to-hour volatility.",
           "Model blind spot: the repeat-last-week rule ignores tomorrow's holiday status and weather changes."
         ],
-        "summary_sentence": "Lower forecast reliability (3,033\u20137,661 expected range): Unusually cold forecast for this time of year (daily average around 9\u00b0C), near the coldest 5% of historical days. Wide uncertainty range (3,033 to 7,661 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Lower forecast reliability (3,033\u20137,661 expected range): Unusually cold forecast for this time of year (daily average around 9\u00b0C), near the coldest 5% of historical days. Model blind spot: the repeat-last-week rule ignores tomorrow's holiday status and weather changes."
       },
       "day_drivers": [
         {
@@ -1241,15 +1232,14 @@
       "comparable_day_total": 6565.0,
       "delta_vs_comparable": -1558.3091355217393,
       "uncertainty": {
-        "level": "Low",
-        "risk_score": 2,
-        "day_low": 3090.8441588194582,
-        "day_high": 7487.906459926562,
+        "level": "Moderate",
+        "risk_score": 1,
+        "day_low": 3089.6592489585682,
+        "day_high": 7491.682265102963,
         "reasons": [
-          "Unusually cold forecast for this time of year (daily average around 9\u00b0C), near the coldest 5% of historical days.",
-          "Wide uncertainty range (3,091 to 7,488 daily rentals) reflects higher hour-to-hour volatility."
+          "Unusually cold forecast for this time of year (daily average around 9\u00b0C), near the coldest 5% of historical days."
         ],
-        "summary_sentence": "Lower forecast reliability (3,091\u20137,488 expected range): Unusually cold forecast for this time of year (daily average around 9\u00b0C), near the coldest 5% of historical days. Wide uncertainty range (3,091 to 7,488 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Moderate forecast reliability (3,090\u20137,492 expected range): Unusually cold forecast for this time of year (daily average around 9\u00b0C), near the coldest 5% of historical days."
       },
       "day_drivers": [
         {
@@ -1283,8 +1273,8 @@
           "hr": 17,
           "hour_label": "5:00 PM",
           "expected_rentals": 601.4313325581022,
-          "low_rentals": 497.2155785002899,
-          "high_rentals": 707.6987755926201,
+          "low_rentals": 488.0362152284018,
+          "high_rentals": 707.3931580357606,
           "comparable_typical": 738.0,
           "delta_vs_comparable": -136.5686674418978,
           "within_day_lift": 364.77536351277513,
@@ -1308,8 +1298,8 @@
           "hr": 18,
           "hour_label": "6:00 PM",
           "expected_rentals": 552.247160848323,
-          "low_rentals": 444.2710457016366,
-          "high_rentals": 655.8335723262524,
+          "low_rentals": 448.6361279235471,
+          "high_rentals": 653.6756093742301,
           "comparable_typical": 706.0,
           "delta_vs_comparable": -153.752839151677,
           "within_day_lift": 361.38637059329983,
@@ -1333,8 +1323,8 @@
           "hr": 8,
           "hour_label": "8:00 AM",
           "expected_rentals": 533.9130596860387,
-          "low_rentals": 436.64853130314435,
-          "high_rentals": 635.7164930459493,
+          "low_rentals": 432.3051294377247,
+          "high_rentals": 641.3661953675828,
           "comparable_typical": 654.0,
           "delta_vs_comparable": -120.08694031396135,
           "within_day_lift": 339.18565719097063,
@@ -1357,7 +1347,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~534 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~601 rentals). Because confidence is Low today, hold one flexible float van and check 7:00\u20139:00 AM live dock utilization before committing afternoon redistribution."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~534 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~601 rentals). Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
       }
     },
     "chronos_bolt": {
@@ -1468,14 +1458,14 @@
       "comparable_day_total": 6007.086266517639,
       "delta_vs_comparable": 34.54067889097769,
       "uncertainty": {
-        "level": "Moderate",
-        "risk_score": 1,
+        "level": "High",
+        "risk_score": 0,
         "day_low": 3434.5840111679063,
         "day_high": 7890.030767478422,
         "reasons": [
-          "Wide uncertainty range (3,435 to 7,890 daily rentals) reflects higher hour-to-hour volatility."
+          "Standard seasonal weather and normal workweek/weekend schedule well-represented in history."
         ],
-        "summary_sentence": "Moderate forecast reliability (3,435\u20137,890 expected range): Wide uncertainty range (3,435 to 7,890 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "High forecast reliability (3,435\u20137,890 expected range): conditions match common patterns in the two-year historical log."
       },
       "day_drivers": [
         {
@@ -1601,7 +1591,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~627 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~538 rentals). Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~627 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~538 rentals)."
       }
     },
     "baseline": {
@@ -1613,14 +1603,14 @@
       "comparable_day_total": 6220.0,
       "delta_vs_comparable": -552.0,
       "uncertainty": {
-        "level": "Moderate",
-        "risk_score": 1,
+        "level": "High",
+        "risk_score": 0,
         "day_low": 3357.0086940820943,
         "day_high": 8006.4647323033305,
         "reasons": [
-          "Wide uncertainty range (3,357 to 8,006 daily rentals) reflects higher hour-to-hour volatility."
+          "Standard seasonal weather and normal workweek/weekend schedule well-represented in history."
         ],
-        "summary_sentence": "Moderate forecast reliability (3,357\u20138,006 expected range): Wide uncertainty range (3,357 to 8,006 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "High forecast reliability (3,357\u20138,006 expected range): conditions match common patterns in the two-year historical log."
       },
       "day_drivers": [
         {
@@ -1698,7 +1688,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~729 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~582 rentals). Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~729 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~582 rentals)."
       }
     },
     "prophet": {
@@ -1710,14 +1700,14 @@
       "comparable_day_total": 6220.0,
       "delta_vs_comparable": -960.7673583005144,
       "uncertainty": {
-        "level": "Moderate",
-        "risk_score": 1,
-        "day_low": 3330.6911589277693,
-        "day_high": 7729.312261710119,
+        "level": "High",
+        "risk_score": 0,
+        "day_low": 3325.996944016079,
+        "day_high": 7728.439955732444,
         "reasons": [
-          "Wide uncertainty range (3,331 to 7,729 daily rentals) reflects higher hour-to-hour volatility."
+          "Standard seasonal weather and normal workweek/weekend schedule well-represented in history."
         ],
-        "summary_sentence": "Moderate forecast reliability (3,331\u20137,729 expected range): Wide uncertainty range (3,331 to 7,729 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "High forecast reliability (3,326\u20137,728 expected range): conditions match common patterns in the two-year historical log."
       },
       "day_drivers": [
         {
@@ -1751,8 +1741,8 @@
           "hr": 18,
           "hour_label": "6:00 PM",
           "expected_rentals": 598.2855585718642,
-          "low_rentals": 499.6131937071141,
-          "high_rentals": 701.5722663313127,
+          "low_rentals": 501.0758744687366,
+          "high_rentals": 701.6100959811147,
           "comparable_typical": 560.0,
           "delta_vs_comparable": 38.28555857186416,
           "within_day_lift": 361.38637059094845,
@@ -1776,8 +1766,8 @@
           "hr": 17,
           "hour_label": "5:00 PM",
           "expected_rentals": 594.5508554359515,
-          "low_rentals": 490.50073605815714,
-          "high_rentals": 694.7148660402303,
+          "low_rentals": 484.99525263852644,
+          "high_rentals": 698.0069397630782,
           "comparable_typical": 653.5,
           "delta_vs_comparable": -58.94914456404854,
           "within_day_lift": 364.7753635145652,
@@ -1801,8 +1791,8 @@
           "hr": 8,
           "hour_label": "8:00 AM",
           "expected_rentals": 546.3788873197137,
-          "low_rentals": 439.8551942311552,
-          "high_rentals": 657.7345468396409,
+          "low_rentals": 441.21616195260304,
+          "high_rentals": 644.492471331716,
           "comparable_typical": 638.5,
           "delta_vs_comparable": -92.12111268028627,
           "within_day_lift": 339.1856571908239,
@@ -1825,7 +1815,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~546 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 5:00 PM before the 6:00 PM evening rush (~598 rentals). Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~546 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 5:00 PM before the 6:00 PM evening rush (~598 rentals)."
       }
     },
     "chronos_bolt": {
@@ -2088,15 +2078,15 @@
       "comparable_day_total": 6417.5,
       "delta_vs_comparable": -1226.5,
       "uncertainty": {
-        "level": "Moderate",
-        "risk_score": 1,
+        "level": "High",
+        "risk_score": 0,
         "day_low": 2970.8977606473754,
         "day_high": 7529.464732303331,
         "reasons": [
           "Very damp air forecasted (93% average humidity), which increases sensitivity to sudden drizzle.",
-          "Wide uncertainty range (2,971 to 7,529 daily rentals) reflects higher hour-to-hour volatility."
+          "Standard seasonal weather and normal workweek/weekend schedule well-represented in history."
         ],
-        "summary_sentence": "Moderate forecast reliability (2,971\u20137,529 expected range): Very damp air forecasted (93% average humidity), which increases sensitivity to sudden drizzle. Wide uncertainty range (2,971 to 7,529 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "High forecast reliability (2,971\u20137,529 expected range): conditions match common patterns in the two-year historical log."
       },
       "day_drivers": [
         {
@@ -2174,7 +2164,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Single Midday Leisure & Shopping Wave",
-        "recommendation": "Demand builds steadily into a broad afternoon peak around 1:00 PM (~509 rentals) with elevated activity through 4:00 PM (~443 rentals). Finish stocking parks, downtown dining, and waterfront stations by 12:00 PM, and leave docks open near major transit stops for late-day returns. Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
+        "recommendation": "Demand builds steadily into a broad afternoon peak around 1:00 PM (~509 rentals) with elevated activity through 4:00 PM (~443 rentals). Finish stocking parks, downtown dining, and waterfront stations by 12:00 PM, and leave docks open near major transit stops for late-day returns."
       }
     },
     "prophet": {
@@ -2186,15 +2176,15 @@
       "comparable_day_total": 6417.5,
       "delta_vs_comparable": -1669.4854394695822,
       "uncertainty": {
-        "level": "Moderate",
-        "risk_score": 1,
-        "day_low": 2799.008339413811,
-        "day_high": 7232.880872764606,
+        "level": "High",
+        "risk_score": 0,
+        "day_low": 2799.595057464645,
+        "day_high": 7239.815754995526,
         "reasons": [
           "Very damp air forecasted (93% average humidity), which increases sensitivity to sudden drizzle.",
-          "Wide uncertainty range (2,799 to 7,233 daily rentals) reflects higher hour-to-hour volatility."
+          "Standard seasonal weather and normal workweek/weekend schedule well-represented in history."
         ],
-        "summary_sentence": "Moderate forecast reliability (2,799\u20137,233 expected range): Very damp air forecasted (93% average humidity), which increases sensitivity to sudden drizzle. Wide uncertainty range (2,799 to 7,233 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "High forecast reliability (2,800\u20137,240 expected range): conditions match common patterns in the two-year historical log."
       },
       "day_drivers": [
         {
@@ -2228,8 +2218,8 @@
           "hr": 13,
           "hour_label": "1:00 PM",
           "expected_rentals": 414.13080140650743,
-          "low_rentals": 309.7592490209265,
-          "high_rentals": 517.5383352044482,
+          "low_rentals": 302.8373956467936,
+          "high_rentals": 518.1931448510386,
           "comparable_typical": 533.0,
           "delta_vs_comparable": -118.86919859349257,
           "within_day_lift": 211.37361748440176,
@@ -2253,8 +2243,8 @@
           "hr": 12,
           "hour_label": "12:00 PM",
           "expected_rentals": 411.76058474516014,
-          "low_rentals": 309.55096921261963,
-          "high_rentals": 518.3551664486874,
+          "low_rentals": 313.9000356942859,
+          "high_rentals": 514.975125749634,
           "comparable_typical": 538.5,
           "delta_vs_comparable": -126.73941525483986,
           "within_day_lift": 208.5320615090368,
@@ -2278,8 +2268,8 @@
           "hr": 14,
           "hour_label": "2:00 PM",
           "expected_rentals": 406.6040587754692,
-          "low_rentals": 300.7933006077602,
-          "high_rentals": 508.263918280797,
+          "low_rentals": 299.1449874528422,
+          "high_rentals": 503.20909914174695,
           "comparable_typical": 544.5,
           "delta_vs_comparable": -137.89594122453082,
           "within_day_lift": 204.34428296308425,
@@ -2302,7 +2292,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Single Midday Leisure & Shopping Wave",
-        "recommendation": "Demand builds steadily into a broad afternoon peak around 1:00 PM (~414 rentals) with elevated activity through 4:00 PM (~381 rentals). Finish stocking parks, downtown dining, and waterfront stations by 12:00 PM, and leave docks open near major transit stops for late-day returns. Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
+        "recommendation": "Demand builds steadily into a broad afternoon peak around 1:00 PM (~414 rentals) with elevated activity through 4:00 PM (~381 rentals). Finish stocking parks, downtown dining, and waterfront stations by 12:00 PM, and leave docks open near major transit stops for late-day returns."
       }
     },
     "chronos_bolt": {
@@ -2314,15 +2304,15 @@
       "comparable_day_total": 6417.5,
       "delta_vs_comparable": -2107.5734252929688,
       "uncertainty": {
-        "level": "Moderate",
-        "risk_score": 1,
+        "level": "High",
+        "risk_score": 0,
         "day_low": 2903.008544921875,
         "day_high": 5787.38818359375,
         "reasons": [
           "Very damp air forecasted (93% average humidity), which increases sensitivity to sudden drizzle.",
-          "Wide uncertainty range (2,903 to 5,787 daily rentals) reflects higher hour-to-hour volatility."
+          "Standard seasonal weather and normal workweek/weekend schedule well-represented in history."
         ],
-        "summary_sentence": "Moderate forecast reliability (2,903\u20135,787 expected range): Very damp air forecasted (93% average humidity), which increases sensitivity to sudden drizzle. Wide uncertainty range (2,903 to 5,787 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "High forecast reliability (2,903\u20135,787 expected range): conditions match common patterns in the two-year historical log."
       },
       "day_drivers": [
         {
@@ -2400,7 +2390,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Single Midday Leisure & Shopping Wave",
-        "recommendation": "Demand builds steadily into a broad afternoon peak around 2:00 PM (~392 rentals) with elevated activity through 4:00 PM (~332 rentals). Finish stocking parks, downtown dining, and waterfront stations by 1:00 PM, and leave docks open near major transit stops for late-day returns. Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
+        "recommendation": "Demand builds steadily into a broad afternoon peak around 2:00 PM (~392 rentals) with elevated activity through 4:00 PM (~332 rentals). Finish stocking parks, downtown dining, and waterfront stations by 1:00 PM, and leave docks open near major transit stops for late-day returns."
       }
     }
   },
@@ -2579,15 +2569,14 @@
       "delta_vs_comparable": -882.0,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 5,
+        "risk_score": 4,
         "day_low": 2526.2122919738367,
         "day_high": 6987.464732303331,
         "reasons": [
           "Extended rain or snow is forecasted (15 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Wide uncertainty range (2,526 to 6,987 daily rentals) reflects higher hour-to-hour volatility.",
           "Model blind spot: the repeat-last-week rule ignores tomorrow's holiday status and weather changes."
         ],
-        "summary_sentence": "Lower forecast reliability (2,526\u20136,987 expected range): Extended rain or snow is forecasted (15 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Wide uncertainty range (2,526 to 6,987 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Lower forecast reliability (2,526\u20136,987 expected range): Extended rain or snow is forecasted (15 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Model blind spot: the repeat-last-week rule ignores tomorrow's holiday status and weather changes."
       },
       "day_drivers": [
         {
@@ -2679,13 +2668,13 @@
       "uncertainty": {
         "level": "Low",
         "risk_score": 3,
-        "day_low": 1749.4660160613848,
-        "day_high": 5722.741069368803,
+        "day_low": 1747.2756333024029,
+        "day_high": 5769.149153131244,
         "reasons": [
           "Extended rain or snow is forecasted (15 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Wide uncertainty range (1,749 to 5,723 daily rentals) reflects higher hour-to-hour volatility."
+          "Wide uncertainty range (1,747 to 5,769 daily rentals) reflects higher hour-to-hour volatility."
         ],
-        "summary_sentence": "Lower forecast reliability (1,749\u20135,723 expected range): Extended rain or snow is forecasted (15 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Wide uncertainty range (1,749 to 5,723 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Lower forecast reliability (1,747\u20135,769 expected range): Extended rain or snow is forecasted (15 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Wide uncertainty range (1,747 to 5,769 daily rentals) reflects higher hour-to-hour volatility."
       },
       "day_drivers": [
         {
@@ -2713,8 +2702,8 @@
           "hr": 13,
           "hour_label": "1:00 PM",
           "expected_rentals": 373.8129715345201,
-          "low_rentals": 264.8114471450664,
-          "high_rentals": 475.7211808864826,
+          "low_rentals": 267.2155033380108,
+          "high_rentals": 483.20206553729497,
           "comparable_typical": 483.0,
           "delta_vs_comparable": -109.1870284654799,
           "within_day_lift": 211.37361748484332,
@@ -2738,8 +2727,8 @@
           "hr": 12,
           "hour_label": "12:00 PM",
           "expected_rentals": 371.5155758352122,
-          "low_rentals": 263.2349374931647,
-          "high_rentals": 471.5654066506374,
+          "low_rentals": 264.4724007808115,
+          "high_rentals": 476.03550008691445,
           "comparable_typical": 502.0,
           "delta_vs_comparable": -130.4844241647878,
           "within_day_lift": 208.53206150834532,
@@ -2763,8 +2752,8 @@
           "hr": 14,
           "hour_label": "2:00 PM",
           "expected_rentals": 366.2733117095198,
-          "low_rentals": 263.5433096723295,
-          "high_rentals": 477.42290331004057,
+          "low_rentals": 265.79578089592326,
+          "high_rentals": 469.0057664390445,
           "comparable_typical": 501.0,
           "delta_vs_comparable": -134.72668829048018,
           "within_day_lift": 204.34428296336665,
@@ -2800,15 +2789,14 @@
       "delta_vs_comparable": -887.8779983520508,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 5,
+        "risk_score": 4,
         "day_low": 3227.12890625,
         "day_high": 6267.943359375,
         "reasons": [
           "Extended rain or snow is forecasted (15 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Wide uncertainty range (3,227 to 6,268 daily rentals) reflects higher hour-to-hour volatility.",
           "Model blind spot: this univariate time-series model does not observe tomorrow's weather forecast or holiday flag."
         ],
-        "summary_sentence": "Lower forecast reliability (3,227\u20136,268 expected range): Extended rain or snow is forecasted (15 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Wide uncertainty range (3,227 to 6,268 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Lower forecast reliability (3,227\u20136,268 expected range): Extended rain or snow is forecasted (15 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Model blind spot: this univariate time-series model does not observe tomorrow's weather forecast or holiday flag."
       },
       "day_drivers": [
         {
@@ -3059,15 +3047,14 @@
       "delta_vs_comparable": 298.0,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 4,
+        "risk_score": 3,
         "day_low": 3945.038664443494,
         "day_high": 8572.464732303331,
         "reasons": [
           "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Wide uncertainty range (3,945 to 8,572 daily rentals) reflects higher hour-to-hour volatility.",
           "Model blind spot: the repeat-last-week rule ignores tomorrow's holiday status and weather changes."
         ],
-        "summary_sentence": "Lower forecast reliability (3,945\u20138,572 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Wide uncertainty range (3,945 to 8,572 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Lower forecast reliability (3,945\u20138,572 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Model blind spot: the repeat-last-week rule ignores tomorrow's holiday status and weather changes."
       },
       "day_drivers": [
         {
@@ -3157,15 +3144,14 @@
       "comparable_day_total": 5936.0,
       "delta_vs_comparable": -1257.8335112857949,
       "uncertainty": {
-        "level": "Low",
-        "risk_score": 2,
-        "day_low": 2842.188538552671,
-        "day_high": 7150.930236263472,
+        "level": "Moderate",
+        "risk_score": 1,
+        "day_low": 2835.9777849500824,
+        "day_high": 7144.403384727965,
         "reasons": [
-          "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Wide uncertainty range (2,842 to 7,151 daily rentals) reflects higher hour-to-hour volatility."
+          "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
         ],
-        "summary_sentence": "Lower forecast reliability (2,842\u20137,151 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Wide uncertainty range (2,842 to 7,151 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Moderate forecast reliability (2,836\u20137,144 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
       },
       "day_drivers": [
         {
@@ -3199,8 +3185,8 @@
           "hr": 17,
           "hour_label": "5:00 PM",
           "expected_rentals": 595.805475033555,
-          "low_rentals": 491.39434618790284,
-          "high_rentals": 697.9379311183264,
+          "low_rentals": 494.51158445644916,
+          "high_rentals": 709.8049942446104,
           "comparable_typical": 723.0,
           "delta_vs_comparable": -127.19452496644499,
           "within_day_lift": 364.7753635136048,
@@ -3224,8 +3210,8 @@
           "hr": 18,
           "hour_label": "6:00 PM",
           "expected_rentals": 567.8882790626521,
-          "low_rentals": 461.62695287989004,
-          "high_rentals": 663.5037153866025,
+          "low_rentals": 462.8760239158586,
+          "high_rentals": 673.392752870857,
           "comparable_typical": 680.0,
           "delta_vs_comparable": -112.11172093734785,
           "within_day_lift": 361.38637059253045,
@@ -3249,8 +3235,8 @@
           "hr": 8,
           "hour_label": "8:00 AM",
           "expected_rentals": 513.9305939866235,
-          "low_rentals": 408.9625106738172,
-          "high_rentals": 613.8263273434571,
+          "low_rentals": 409.5098181910358,
+          "high_rentals": 619.5445100346833,
           "comparable_typical": 617.0,
           "delta_vs_comparable": -103.06940601337647,
           "within_day_lift": 339.18565719064094,
@@ -3273,7 +3259,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~514 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~596 rentals). Wet weather expected roughly 12:00 PM\u20132:00 PM; keep extra fleet capacity near covered transit stops rather than recreational parks. Because confidence is Low today, hold one flexible float van and check 7:00\u20139:00 AM live dock utilization before committing afternoon redistribution."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~514 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~596 rentals). Wet weather expected roughly 12:00 PM\u20132:00 PM; keep extra fleet capacity near covered transit stops rather than recreational parks. Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
       }
     },
     "chronos_bolt": {
@@ -3385,15 +3371,14 @@
       "comparable_day_total": 5638.256350040436,
       "delta_vs_comparable": -183.4771548770941,
       "uncertainty": {
-        "level": "Low",
-        "risk_score": 2,
+        "level": "Moderate",
+        "risk_score": 1,
         "day_low": 3404.5833761231506,
         "day_high": 7154.730940783884,
         "reasons": [
-          "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Wide uncertainty range (3,405 to 7,155 daily rentals) reflects higher hour-to-hour volatility."
+          "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
         ],
-        "summary_sentence": "Lower forecast reliability (3,405\u20137,155 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Wide uncertainty range (3,405 to 7,155 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Moderate forecast reliability (3,405\u20137,155 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
       },
       "day_drivers": [
         {
@@ -3525,7 +3510,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~610 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~605 rentals). Wet weather expected roughly 3:00 AM\u20135:00 AM; keep extra fleet capacity near covered transit stops rather than recreational parks. Because confidence is Low today, hold one flexible float van and check 7:00\u20139:00 AM live dock utilization before committing afternoon redistribution."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~610 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~605 rentals). Wet weather expected roughly 3:00 AM\u20135:00 AM; keep extra fleet capacity near covered transit stops rather than recreational parks. Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
       }
     },
     "baseline": {
@@ -3538,15 +3523,14 @@
       "delta_vs_comparable": 811.0,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 4,
+        "risk_score": 3,
         "day_low": 4290.426694977958,
         "day_high": 8944.464732303331,
         "reasons": [
           "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Wide uncertainty range (4,290 to 8,944 daily rentals) reflects higher hour-to-hour volatility.",
           "Model blind spot: the repeat-last-week rule ignores tomorrow's holiday status and weather changes."
         ],
-        "summary_sentence": "Lower forecast reliability (4,290\u20138,944 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Wide uncertainty range (4,290 to 8,944 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Lower forecast reliability (4,290\u20138,944 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Model blind spot: the repeat-last-week rule ignores tomorrow's holiday status and weather changes."
       },
       "day_drivers": [
         {
@@ -3636,15 +3620,14 @@
       "comparable_day_total": 5795.0,
       "delta_vs_comparable": -313.54545294246964,
       "uncertainty": {
-        "level": "Low",
-        "risk_score": 2,
-        "day_low": 3511.777560587118,
-        "day_high": 7780.358127679545,
+        "level": "Moderate",
+        "risk_score": 1,
+        "day_low": 3494.623545046371,
+        "day_high": 7799.310984938296,
         "reasons": [
-          "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Wide uncertainty range (3,512 to 7,780 daily rentals) reflects higher hour-to-hour volatility."
+          "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
         ],
-        "summary_sentence": "Lower forecast reliability (3,512\u20137,780 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Wide uncertainty range (3,512 to 7,780 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Moderate forecast reliability (3,495\u20137,799 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
       },
       "day_drivers": [
         {
@@ -3678,8 +3661,8 @@
           "hr": 17,
           "hour_label": "5:00 PM",
           "expected_rentals": 611.6080033344233,
-          "low_rentals": 498.45883090766574,
-          "high_rentals": 719.0463059106744,
+          "low_rentals": 508.00357751422274,
+          "high_rentals": 711.8158964914173,
           "comparable_typical": 719.5,
           "delta_vs_comparable": -107.8919966655767,
           "within_day_lift": 364.77536351539476,
@@ -3703,8 +3686,8 @@
           "hr": 18,
           "hour_label": "6:00 PM",
           "expected_rentals": 592.9713885324513,
-          "low_rentals": 495.38001897164213,
-          "high_rentals": 702.3836703189723,
+          "low_rentals": 487.4809758960296,
+          "high_rentals": 694.8262320859424,
           "comparable_typical": 710.0,
           "delta_vs_comparable": -117.02861146754867,
           "within_day_lift": 361.38637058948206,
@@ -3728,8 +3711,8 @@
           "hr": 8,
           "hour_label": "8:00 AM",
           "expected_rentals": 564.1012067097687,
-          "low_rentals": 459.30518703894035,
-          "high_rentals": 660.897711541785,
+          "low_rentals": 459.1826787681866,
+          "high_rentals": 665.8136427336456,
           "comparable_typical": 615.5,
           "delta_vs_comparable": -51.39879329023131,
           "within_day_lift": 339.18565719049417,
@@ -3752,7 +3735,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~564 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~612 rentals). Wet weather expected roughly 3:00 AM\u20135:00 AM; keep extra fleet capacity near covered transit stops rather than recreational parks. Because confidence is Low today, hold one flexible float van and check 7:00\u20139:00 AM live dock utilization before committing afternoon redistribution."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~564 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~612 rentals). Wet weather expected roughly 3:00 AM\u20135:00 AM; keep extra fleet capacity near covered transit stops rather than recreational parks. Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
       }
     },
     "chronos_bolt": {
@@ -4021,14 +4004,14 @@
       "comparable_day_total": 6211.0,
       "delta_vs_comparable": -482.0,
       "uncertainty": {
-        "level": "Moderate",
-        "risk_score": 1,
+        "level": "High",
+        "risk_score": 0,
         "day_low": 3427.4566653393567,
         "day_high": 8067.4647323033305,
         "reasons": [
-          "Wide uncertainty range (3,427 to 8,067 daily rentals) reflects higher hour-to-hour volatility."
+          "Standard seasonal weather and normal workweek/weekend schedule well-represented in history."
         ],
-        "summary_sentence": "Moderate forecast reliability (3,427\u20138,067 expected range): Wide uncertainty range (3,427 to 8,067 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "High forecast reliability (3,427\u20138,067 expected range): conditions match common patterns in the two-year historical log."
       },
       "day_drivers": [
         {
@@ -4106,7 +4089,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~759 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 5:00 PM before the 6:00 PM evening rush (~609 rentals). Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~759 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 5:00 PM before the 6:00 PM evening rush (~609 rentals)."
       }
     },
     "prophet": {
@@ -4118,14 +4101,14 @@
       "comparable_day_total": 6211.0,
       "delta_vs_comparable": -930.3854712151096,
       "uncertainty": {
-        "level": "Moderate",
-        "risk_score": 1,
-        "day_low": 3421.6014746280252,
-        "day_high": 7803.6795366992765,
+        "level": "High",
+        "risk_score": 0,
+        "day_low": 3372.651810072998,
+        "day_high": 7746.278499337438,
         "reasons": [
-          "Wide uncertainty range (3,422 to 7,804 daily rentals) reflects higher hour-to-hour volatility."
+          "Standard seasonal weather and normal workweek/weekend schedule well-represented in history."
         ],
-        "summary_sentence": "Moderate forecast reliability (3,422\u20137,804 expected range): Wide uncertainty range (3,422 to 7,804 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "High forecast reliability (3,373\u20137,746 expected range): conditions match common patterns in the two-year historical log."
       },
       "day_drivers": [
         {
@@ -4159,8 +4142,8 @@
           "hr": 17,
           "hour_label": "5:00 PM",
           "expected_rentals": 612.0780209563479,
-          "low_rentals": 514.0075493319134,
-          "high_rentals": 718.604450458737,
+          "low_rentals": 512.2068916004737,
+          "high_rentals": 717.0820167162799,
           "comparable_typical": 729.0,
           "delta_vs_comparable": -116.92197904365207,
           "within_day_lift": 364.77536352304173,
@@ -4184,8 +4167,8 @@
           "hr": 18,
           "hour_label": "6:00 PM",
           "expected_rentals": 590.1670589289722,
-          "low_rentals": 493.93084512428226,
-          "high_rentals": 690.015693540235,
+          "low_rentals": 481.5278921105343,
+          "high_rentals": 695.0107002675255,
           "comparable_typical": 709.0,
           "delta_vs_comparable": -118.83294107102779,
           "within_day_lift": 361.3863705864337,
@@ -4209,8 +4192,8 @@
           "hr": 8,
           "hour_label": "8:00 AM",
           "expected_rentals": 527.8067752027725,
-          "low_rentals": 433.7619346259912,
-          "high_rentals": 637.7634574224976,
+          "low_rentals": 422.3484220276751,
+          "high_rentals": 639.9672776411232,
           "comparable_typical": 668.0,
           "delta_vs_comparable": -140.19322479722746,
           "within_day_lift": 339.18565719301046,
@@ -4233,7 +4216,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~528 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~612 rentals). Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~528 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~612 rentals)."
       }
     },
     "chronos_bolt": {
@@ -4495,14 +4478,14 @@
       "comparable_day_total": 6565.0,
       "delta_vs_comparable": -1190.0,
       "uncertainty": {
-        "level": "Moderate",
-        "risk_score": 1,
+        "level": "High",
+        "risk_score": 0,
         "day_low": 3069.4266949779576,
         "day_high": 7713.4647323033305,
         "reasons": [
-          "Wide uncertainty range (3,069 to 7,713 daily rentals) reflects higher hour-to-hour volatility."
+          "Standard seasonal weather and normal workweek/weekend schedule well-represented in history."
         ],
-        "summary_sentence": "Moderate forecast reliability (3,069\u20137,713 expected range): Wide uncertainty range (3,069 to 7,713 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "High forecast reliability (3,069\u20137,713 expected range): conditions match common patterns in the two-year historical log."
       },
       "day_drivers": [
         {
@@ -4580,7 +4563,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~659 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~617 rentals). Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~659 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~617 rentals)."
       }
     },
     "prophet": {
@@ -4592,14 +4575,14 @@
       "comparable_day_total": 6565.0,
       "delta_vs_comparable": -1368.5580222591443,
       "uncertainty": {
-        "level": "Moderate",
-        "risk_score": 1,
-        "day_low": 3275.486849860373,
-        "day_high": 7695.928555081551,
+        "level": "High",
+        "risk_score": 0,
+        "day_low": 3264.832153914672,
+        "day_high": 7646.138276869648,
         "reasons": [
-          "Wide uncertainty range (3,275 to 7,696 daily rentals) reflects higher hour-to-hour volatility."
+          "Standard seasonal weather and normal workweek/weekend schedule well-represented in history."
         ],
-        "summary_sentence": "Moderate forecast reliability (3,275\u20137,696 expected range): Wide uncertainty range (3,275 to 7,696 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "High forecast reliability (3,265\u20137,646 expected range): conditions match common patterns in the two-year historical log."
       },
       "day_drivers": [
         {
@@ -4633,8 +4616,8 @@
           "hr": 17,
           "hour_label": "5:00 PM",
           "expected_rentals": 599.6659107220135,
-          "low_rentals": 499.2168710250014,
-          "high_rentals": 696.4480465047681,
+          "low_rentals": 495.69621399745273,
+          "high_rentals": 701.9725641192978,
           "comparable_typical": 738.0,
           "delta_vs_comparable": -138.33408927798655,
           "within_day_lift": 364.7753635163988,
@@ -4658,8 +4641,8 @@
           "hr": 18,
           "hour_label": "6:00 PM",
           "expected_rentals": 573.153988085547,
-          "low_rentals": 469.59700759040277,
-          "high_rentals": 679.4205303593615,
+          "low_rentals": 471.69884585266425,
+          "high_rentals": 676.1656747201939,
           "comparable_typical": 706.0,
           "delta_vs_comparable": -132.84601191445302,
           "within_day_lift": 361.38637059258843,
@@ -4683,8 +4666,8 @@
           "hr": 8,
           "hour_label": "8:00 AM",
           "expected_rentals": 520.7540714337576,
-          "low_rentals": 416.6807079397042,
-          "high_rentals": 625.7538697790648,
+          "low_rentals": 410.7240268863528,
+          "high_rentals": 619.8714220626672,
           "comparable_typical": 654.0,
           "delta_vs_comparable": -133.24592856624236,
           "within_day_lift": 339.18565719286363,
@@ -4707,7 +4690,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~521 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~600 rentals). Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~521 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~600 rentals)."
       }
     },
     "chronos_bolt": {
@@ -4975,14 +4958,14 @@
       "comparable_day_total": 6220.0,
       "delta_vs_comparable": -1212.0,
       "uncertainty": {
-        "level": "Moderate",
-        "risk_score": 1,
+        "level": "High",
+        "risk_score": 0,
         "day_low": 2685.6192233771344,
         "day_high": 7346.464732303331,
         "reasons": [
-          "Wide uncertainty range (2,686 to 7,346 daily rentals) reflects higher hour-to-hour volatility."
+          "Standard seasonal weather and normal workweek/weekend schedule well-represented in history."
         ],
-        "summary_sentence": "Moderate forecast reliability (2,686\u20137,346 expected range): Wide uncertainty range (2,686 to 7,346 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "High forecast reliability (2,686\u20137,346 expected range): conditions match common patterns in the two-year historical log."
       },
       "day_drivers": [
         {
@@ -5060,7 +5043,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~441 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~568 rentals). Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~441 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~568 rentals)."
       }
     },
     "prophet": {
@@ -5072,14 +5055,14 @@
       "comparable_day_total": 6220.0,
       "delta_vs_comparable": -1555.8696063361667,
       "uncertainty": {
-        "level": "Moderate",
-        "risk_score": 1,
-        "day_low": 2901.715179907359,
-        "day_high": 7078.031509197619,
+        "level": "High",
+        "risk_score": 0,
+        "day_low": 2931.4230369989727,
+        "day_high": 7042.310103507185,
         "reasons": [
-          "Wide uncertainty range (2,902 to 7,078 daily rentals) reflects higher hour-to-hour volatility."
+          "Standard seasonal weather and normal workweek/weekend schedule well-represented in history."
         ],
-        "summary_sentence": "Moderate forecast reliability (2,902\u20137,078 expected range): Wide uncertainty range (2,902 to 7,078 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "High forecast reliability (2,931\u20137,042 expected range): conditions match common patterns in the two-year historical log."
       },
       "day_drivers": [
         {
@@ -5113,8 +5096,8 @@
           "hr": 18,
           "hour_label": "6:00 PM",
           "expected_rentals": 582.3657489216951,
-          "low_rentals": 470.2205033083245,
-          "high_rentals": 687.4948134702689,
+          "low_rentals": 479.95625444045555,
+          "high_rentals": 688.8252748040841,
           "comparable_typical": 560.0,
           "delta_vs_comparable": 22.365748921695058,
           "within_day_lift": 361.38637058954,
@@ -5138,8 +5121,8 @@
           "hr": 17,
           "hour_label": "5:00 PM",
           "expected_rentals": 580.2933881082186,
-          "low_rentals": 471.0545958341457,
-          "high_rentals": 678.3743384790312,
+          "low_rentals": 470.2473987489404,
+          "high_rentals": 680.345113226638,
           "comparable_typical": 653.5,
           "delta_vs_comparable": -73.20661189178145,
           "within_day_lift": 364.7753635181888,
@@ -5163,8 +5146,8 @@
           "hr": 8,
           "hour_label": "8:00 AM",
           "expected_rentals": 510.95471174313906,
-          "low_rentals": 401.01949601912065,
-          "high_rentals": 607.320078458042,
+          "low_rentals": 411.00803441545213,
+          "high_rentals": 608.5713931502703,
           "comparable_typical": 638.5,
           "delta_vs_comparable": -127.54528825686094,
           "within_day_lift": 339.1856571927169,
@@ -5187,7 +5170,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~511 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 5:00 PM before the 6:00 PM evening rush (~582 rentals). Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~511 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 5:00 PM before the 6:00 PM evening rush (~582 rentals)."
       }
     },
     "chronos_bolt": {
@@ -5455,14 +5438,14 @@
       "comparable_day_total": 6417.5,
       "delta_vs_comparable": -835.5,
       "uncertainty": {
-        "level": "Moderate",
-        "risk_score": 1,
+        "level": "High",
+        "risk_score": 0,
         "day_low": 3431.2122919738367,
         "day_high": 7920.464732303331,
         "reasons": [
-          "Wide uncertainty range (3,431 to 7,920 daily rentals) reflects higher hour-to-hour volatility."
+          "Standard seasonal weather and normal workweek/weekend schedule well-represented in history."
         ],
-        "summary_sentence": "Moderate forecast reliability (3,431\u20137,920 expected range): Wide uncertainty range (3,431 to 7,920 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "High forecast reliability (3,431\u20137,920 expected range): conditions match common patterns in the two-year historical log."
       },
       "day_drivers": [
         {
@@ -5540,7 +5523,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Single Midday Leisure & Shopping Wave",
-        "recommendation": "Demand builds steadily into a broad afternoon peak around 1:00 PM (~547 rentals) with elevated activity through 4:00 PM (~507 rentals). Finish stocking parks, downtown dining, and waterfront stations by 12:00 PM, and leave docks open near major transit stops for late-day returns. Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
+        "recommendation": "Demand builds steadily into a broad afternoon peak around 1:00 PM (~547 rentals) with elevated activity through 4:00 PM (~507 rentals). Finish stocking parks, downtown dining, and waterfront stations by 12:00 PM, and leave docks open near major transit stops for late-day returns."
       }
     },
     "prophet": {
@@ -5552,14 +5535,14 @@
       "comparable_day_total": 6417.5,
       "delta_vs_comparable": -1374.7930996589257,
       "uncertainty": {
-        "level": "Moderate",
-        "risk_score": 1,
-        "day_low": 3074.2442271020427,
-        "day_high": 7522.748272220339,
+        "level": "High",
+        "risk_score": 0,
+        "day_low": 3084.4929225730803,
+        "day_high": 7539.918255983186,
         "reasons": [
-          "Wide uncertainty range (3,074 to 7,523 daily rentals) reflects higher hour-to-hour volatility."
+          "Standard seasonal weather and normal workweek/weekend schedule well-represented in history."
         ],
-        "summary_sentence": "Moderate forecast reliability (3,074\u20137,523 expected range): Wide uncertainty range (3,074 to 7,523 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "High forecast reliability (3,084\u20137,540 expected range): conditions match common patterns in the two-year historical log."
       },
       "day_drivers": [
         {
@@ -5593,8 +5576,8 @@
           "hr": 15,
           "hour_label": "3:00 PM",
           "expected_rentals": 446.2848837144219,
-          "low_rentals": 353.79900333372524,
-          "high_rentals": 551.8224769900196,
+          "low_rentals": 341.7443096402814,
+          "high_rentals": 552.4883629824654,
           "comparable_typical": 527.0,
           "delta_vs_comparable": -80.71511628557812,
           "within_day_lift": 193.9565315886507,
@@ -5618,8 +5601,8 @@
           "hr": 13,
           "hour_label": "1:00 PM",
           "expected_rentals": 443.95497898857303,
-          "low_rentals": 340.7702268814016,
-          "high_rentals": 549.5115503313923,
+          "low_rentals": 336.9697706537943,
+          "high_rentals": 545.1197406053866,
           "comparable_typical": 533.0,
           "delta_vs_comparable": -89.04502101142697,
           "within_day_lift": 211.37361748428833,
@@ -5643,8 +5626,8 @@
           "hr": 12,
           "hour_label": "12:00 PM",
           "expected_rentals": 441.6772707659257,
-          "low_rentals": 328.7284948504724,
-          "high_rentals": 546.7466129725291,
+          "low_rentals": 342.0867165439886,
+          "high_rentals": 546.9421964131848,
           "comparable_typical": 538.5,
           "delta_vs_comparable": -96.8227292340743,
           "within_day_lift": 208.53206150987864,
@@ -5667,7 +5650,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Single Midday Leisure & Shopping Wave",
-        "recommendation": "Demand builds steadily into a broad afternoon peak around 3:00 PM (~446 rentals) with elevated activity through 4:00 PM (~426 rentals). Finish stocking parks, downtown dining, and waterfront stations by 2:00 PM, and leave docks open near major transit stops for late-day returns. Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
+        "recommendation": "Demand builds steadily into a broad afternoon peak around 3:00 PM (~446 rentals) with elevated activity through 4:00 PM (~426 rentals). Finish stocking parks, downtown dining, and waterfront stations by 2:00 PM, and leave docks open near major transit stops for late-day returns."
       }
     },
     "chronos_bolt": {
@@ -5679,14 +5662,14 @@
       "comparable_day_total": 6417.5,
       "delta_vs_comparable": -2159.531936645508,
       "uncertainty": {
-        "level": "Moderate",
-        "risk_score": 1,
+        "level": "High",
+        "risk_score": 0,
         "day_low": 2863.030517578125,
         "day_high": 5760.3759765625,
         "reasons": [
-          "Wide uncertainty range (2,863 to 5,760 daily rentals) reflects higher hour-to-hour volatility."
+          "Standard seasonal weather and normal workweek/weekend schedule well-represented in history."
         ],
-        "summary_sentence": "Moderate forecast reliability (2,863\u20135,760 expected range): Wide uncertainty range (2,863 to 5,760 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "High forecast reliability (2,863\u20135,760 expected range): conditions match common patterns in the two-year historical log."
       },
       "day_drivers": [
         {
@@ -5764,7 +5747,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Single Midday Leisure & Shopping Wave",
-        "recommendation": "Demand builds steadily into a broad afternoon peak around 2:00 PM (~386 rentals) with elevated activity through 4:00 PM (~345 rentals). Finish stocking parks, downtown dining, and waterfront stations by 1:00 PM, and leave docks open near major transit stops for late-day returns. Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
+        "recommendation": "Demand builds steadily into a broad afternoon peak around 2:00 PM (~386 rentals) with elevated activity through 4:00 PM (~345 rentals). Finish stocking parks, downtown dining, and waterfront stations by 1:00 PM, and leave docks open near major transit stops for late-day returns."
       }
     }
   },
@@ -5779,7 +5762,7 @@
       "delta_vs_comparable": -1410.9725263922755,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 3,
+        "risk_score": 2,
         "day_low": 1891.428455773846,
         "day_high": 6668.010284413357,
         "reasons": [
@@ -5925,7 +5908,7 @@
       "delta_vs_comparable": -2303.0,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 5,
+        "risk_score": 4,
         "day_low": 1171.2585647936714,
         "day_high": 5566.464732303331,
         "reasons": [
@@ -6024,14 +6007,14 @@
       "delta_vs_comparable": -1656.3300156928299,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 3,
-        "day_low": 2076.70922447238,
-        "day_high": 6335.295262242842,
+        "risk_score": 2,
+        "day_low": 2075.136925362039,
+        "day_high": 6343.267975265162,
         "reasons": [
           "Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Wide uncertainty range (2,077 to 6,335 daily rentals) reflects higher hour-to-hour volatility."
+          "Wide uncertainty range (2,075 to 6,343 daily rentals) reflects higher hour-to-hour volatility."
         ],
-        "summary_sentence": "Lower forecast reliability (2,077\u20136,335 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Wide uncertainty range (2,077 to 6,335 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Lower forecast reliability (2,075\u20136,343 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Wide uncertainty range (2,075 to 6,343 daily rentals) reflects higher hour-to-hour volatility."
       },
       "day_drivers": [
         {
@@ -6065,8 +6048,8 @@
           "hr": 15,
           "hour_label": "3:00 PM",
           "expected_rentals": 384.8969959830365,
-          "low_rentals": 282.1729456150632,
-          "high_rentals": 490.32817902756886,
+          "low_rentals": 275.06809752464284,
+          "high_rentals": 485.9300891472813,
           "comparable_typical": 463.0,
           "delta_vs_comparable": -78.1030040169635,
           "within_day_lift": 193.95653158924608,
@@ -6090,8 +6073,8 @@
           "hr": 16,
           "hour_label": "4:00 PM",
           "expected_rentals": 364.9879753368691,
-          "low_rentals": 262.975744317204,
-          "high_rentals": 466.42621958639864,
+          "low_rentals": 266.2297349775932,
+          "high_rentals": 464.6126385372845,
           "comparable_typical": 476.0,
           "delta_vs_comparable": -111.01202466313089,
           "within_day_lift": 174.56105830503722,
@@ -6115,8 +6098,8 @@
           "hr": 17,
           "hour_label": "5:00 PM",
           "expected_rentals": 340.7769143006869,
-          "low_rentals": 242.21357422544008,
-          "high_rentals": 441.4013650760893,
+          "low_rentals": 234.1314673143768,
+          "high_rentals": 451.1423055813853,
           "comparable_typical": 436.0,
           "delta_vs_comparable": -95.22308569931312,
           "within_day_lift": 150.8223980965586,
@@ -6152,15 +6135,14 @@
       "delta_vs_comparable": -1773.1054763793945,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 5,
+        "risk_score": 3,
         "day_low": 2586.064453125,
         "day_high": 5096.2734375,
         "reasons": [
           "Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Wide uncertainty range (2,586 to 5,096 daily rentals) reflects higher hour-to-hour volatility.",
           "Model blind spot: this univariate time-series model does not observe tomorrow's weather forecast or holiday flag."
         ],
-        "summary_sentence": "Lower forecast reliability (2,586\u20135,096 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Wide uncertainty range (2,586 to 5,096 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Lower forecast reliability (2,586\u20135,096 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Model blind spot: this univariate time-series model does not observe tomorrow's weather forecast or holiday flag."
       },
       "day_drivers": [
         {
@@ -6411,15 +6393,14 @@
       "delta_vs_comparable": -766.0,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 4,
+        "risk_score": 3,
         "day_low": 2899.4566653393567,
         "day_high": 7508.4647323033305,
         "reasons": [
           "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Wide uncertainty range (2,899 to 7,508 daily rentals) reflects higher hour-to-hour volatility.",
           "Model blind spot: the repeat-last-week rule ignores tomorrow's holiday status and weather changes."
         ],
-        "summary_sentence": "Lower forecast reliability (2,899\u20137,508 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Wide uncertainty range (2,899 to 7,508 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Lower forecast reliability (2,899\u20137,508 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Model blind spot: the repeat-last-week rule ignores tomorrow's holiday status and weather changes."
       },
       "day_drivers": [
         {
@@ -6509,15 +6490,14 @@
       "comparable_day_total": 5936.0,
       "delta_vs_comparable": -1922.6884176071376,
       "uncertainty": {
-        "level": "Low",
-        "risk_score": 2,
-        "day_low": 2315.691778589187,
-        "day_high": 6343.80904484375,
+        "level": "Moderate",
+        "risk_score": 1,
+        "day_low": 2331.291175505021,
+        "day_high": 6323.320370591186,
         "reasons": [
-          "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Wide uncertainty range (2,316 to 6,344 daily rentals) reflects higher hour-to-hour volatility."
+          "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
         ],
-        "summary_sentence": "Lower forecast reliability (2,316\u20136,344 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Wide uncertainty range (2,316 to 6,344 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Moderate forecast reliability (2,331\u20136,323 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
       },
       "day_drivers": [
         {
@@ -6551,8 +6531,8 @@
           "hr": 18,
           "hour_label": "6:00 PM",
           "expected_rentals": 542.9033654316707,
-          "low_rentals": 439.5607899048786,
-          "high_rentals": 648.8313823390671,
+          "low_rentals": 434.0372730404859,
+          "high_rentals": 645.7545021535445,
           "comparable_typical": 680.0,
           "delta_vs_comparable": -137.09663456832925,
           "within_day_lift": 361.38637059181906,
@@ -6576,8 +6556,8 @@
           "hr": 17,
           "hour_label": "5:00 PM",
           "expected_rentals": 530.516920766228,
-          "low_rentals": 424.2767350791968,
-          "high_rentals": 627.3281709318626,
+          "low_rentals": 431.31616498023504,
+          "high_rentals": 632.3547050425047,
           "comparable_typical": 723.0,
           "delta_vs_comparable": -192.48307923377195,
           "within_day_lift": 364.7753635151257,
@@ -6601,8 +6581,8 @@
           "hr": 8,
           "hour_label": "8:00 AM",
           "expected_rentals": 497.69591097464473,
-          "low_rentals": 388.8834449991118,
-          "high_rentals": 605.8876279956896,
+          "low_rentals": 399.53581333692654,
+          "high_rentals": 602.5476776614366,
           "comparable_typical": 617.0,
           "delta_vs_comparable": -119.30408902535527,
           "within_day_lift": 339.18565719008024,
@@ -6625,7 +6605,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~498 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 5:00 PM before the 6:00 PM evening rush (~543 rentals). Wet weather expected roughly 12:00 PM\u20132:00 PM; keep extra fleet capacity near covered transit stops rather than recreational parks. Because confidence is Low today, hold one flexible float van and check 7:00\u20139:00 AM live dock utilization before committing afternoon redistribution."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~498 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 5:00 PM before the 6:00 PM evening rush (~543 rentals). Wet weather expected roughly 12:00 PM\u20132:00 PM; keep extra fleet capacity near covered transit stops rather than recreational parks. Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
       }
     },
     "chronos_bolt": {
@@ -6737,15 +6717,14 @@
       "comparable_day_total": 5638.256350040436,
       "delta_vs_comparable": 21.57685779923122,
       "uncertainty": {
-        "level": "Low",
-        "risk_score": 2,
+        "level": "Moderate",
+        "risk_score": 1,
         "day_low": 3676.5780990516155,
         "day_high": 7359.923942493651,
         "reasons": [
-          "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Wide uncertainty range (3,677 to 7,360 daily rentals) reflects higher hour-to-hour volatility."
+          "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
         ],
-        "summary_sentence": "Lower forecast reliability (3,677\u20137,360 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Wide uncertainty range (3,677 to 7,360 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Moderate forecast reliability (3,677\u20137,360 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
       },
       "day_drivers": [
         {
@@ -6889,7 +6868,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~654 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~629 rentals). Wet weather expected roughly 12:00 AM\u20132:00 AM; keep extra fleet capacity near covered transit stops rather than recreational parks. Because confidence is Low today, hold one flexible float van and check 7:00\u20139:00 AM live dock utilization before committing afternoon redistribution."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~654 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~629 rentals). Wet weather expected roughly 12:00 AM\u20132:00 AM; keep extra fleet capacity near covered transit stops rather than recreational parks. Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
       }
     },
     "baseline": {
@@ -6902,15 +6881,14 @@
       "delta_vs_comparable": -294.0,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 4,
+        "risk_score": 3,
         "day_low": 3220.4566653393567,
         "day_high": 7839.464732303331,
         "reasons": [
           "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Wide uncertainty range (3,220 to 7,839 daily rentals) reflects higher hour-to-hour volatility.",
           "Model blind spot: the repeat-last-week rule ignores tomorrow's holiday status and weather changes."
         ],
-        "summary_sentence": "Lower forecast reliability (3,220\u20137,839 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Wide uncertainty range (3,220 to 7,839 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Lower forecast reliability (3,220\u20137,839 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Model blind spot: the repeat-last-week rule ignores tomorrow's holiday status and weather changes."
       },
       "day_drivers": [
         {
@@ -7000,15 +6978,14 @@
       "comparable_day_total": 5795.0,
       "delta_vs_comparable": -854.7786648062975,
       "uncertainty": {
-        "level": "Low",
-        "risk_score": 2,
-        "day_low": 3109.0358716188016,
-        "day_high": 7131.475389582114,
+        "level": "Moderate",
+        "risk_score": 1,
+        "day_low": 3124.5075399042835,
+        "day_high": 7129.810533355969,
         "reasons": [
-          "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Wide uncertainty range (3,109 to 7,131 daily rentals) reflects higher hour-to-hour volatility."
+          "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
         ],
-        "summary_sentence": "Lower forecast reliability (3,109\u20137,131 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Wide uncertainty range (3,109 to 7,131 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Moderate forecast reliability (3,125\u20137,130 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
       },
       "day_drivers": [
         {
@@ -7042,8 +7019,8 @@
           "hr": 17,
           "hour_label": "5:00 PM",
           "expected_rentals": 598.1575937386028,
-          "low_rentals": 492.8565818964906,
-          "high_rentals": 701.9156896184948,
+          "low_rentals": 496.0043100034902,
+          "high_rentals": 692.1622776249011,
           "comparable_typical": 719.5,
           "delta_vs_comparable": -121.34240626139717,
           "within_day_lift": 364.7753635169157,
@@ -7067,8 +7044,8 @@
           "hr": 18,
           "hour_label": "6:00 PM",
           "expected_rentals": 571.263455650419,
-          "low_rentals": 457.93041131439776,
-          "high_rentals": 673.2637385644389,
+          "low_rentals": 471.2717436453366,
+          "high_rentals": 672.9490269691386,
           "comparable_typical": 710.0,
           "delta_vs_comparable": -138.73654434958098,
           "within_day_lift": 361.38637058877066,
@@ -7092,8 +7069,8 @@
           "hr": 8,
           "hour_label": "8:00 AM",
           "expected_rentals": 502.66525668579357,
-          "low_rentals": 394.61542746075855,
-          "high_rentals": 603.7830075326566,
+          "low_rentals": 394.7614318303929,
+          "high_rentals": 605.6484465543205,
           "comparable_typical": 615.5,
           "delta_vs_comparable": -112.83474331420643,
           "within_day_lift": 339.18565719238717,
@@ -7116,7 +7093,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~503 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~598 rentals). Wet weather expected roughly 12:00 AM\u20132:00 AM; keep extra fleet capacity near covered transit stops rather than recreational parks. Because confidence is Low today, hold one flexible float van and check 7:00\u20139:00 AM live dock utilization before committing afternoon redistribution."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~503 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~598 rentals). Wet weather expected roughly 12:00 AM\u20132:00 AM; keep extra fleet capacity near covered transit stops rather than recreational parks. Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
       }
     },
     "chronos_bolt": {
@@ -7385,14 +7362,14 @@
       "comparable_day_total": 6211.0,
       "delta_vs_comparable": -892.0,
       "uncertainty": {
-        "level": "Moderate",
-        "risk_score": 1,
+        "level": "High",
+        "risk_score": 0,
         "day_low": 3009.038664443494,
         "day_high": 7657.4647323033305,
         "reasons": [
-          "Wide uncertainty range (3,009 to 7,657 daily rentals) reflects higher hour-to-hour volatility."
+          "Standard seasonal weather and normal workweek/weekend schedule well-represented in history."
         ],
-        "summary_sentence": "Moderate forecast reliability (3,009\u20137,657 expected range): Wide uncertainty range (3,009 to 7,657 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "High forecast reliability (3,009\u20137,657 expected range): conditions match common patterns in the two-year historical log."
       },
       "day_drivers": [
         {
@@ -7470,7 +7447,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~688 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~561 rentals). Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~688 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~561 rentals)."
       }
     },
     "prophet": {
@@ -7482,14 +7459,14 @@
       "comparable_day_total": 6211.0,
       "delta_vs_comparable": -1075.1173953086063,
       "uncertainty": {
-        "level": "Moderate",
-        "risk_score": 1,
-        "day_low": 3268.4603488372013,
-        "day_high": 7592.259927572852,
+        "level": "High",
+        "risk_score": 0,
+        "day_low": 3229.342353375123,
+        "day_high": 7591.713289254328,
         "reasons": [
-          "Wide uncertainty range (3,268 to 7,592 daily rentals) reflects higher hour-to-hour volatility."
+          "Standard seasonal weather and normal workweek/weekend schedule well-represented in history."
         ],
-        "summary_sentence": "Moderate forecast reliability (3,268\u20137,592 expected range): Wide uncertainty range (3,268 to 7,592 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "High forecast reliability (3,229\u20137,592 expected range): conditions match common patterns in the two-year historical log."
       },
       "day_drivers": [
         {
@@ -7523,8 +7500,8 @@
           "hr": 17,
           "hour_label": "5:00 PM",
           "expected_rentals": 602.5783542614413,
-          "low_rentals": 496.7524411775376,
-          "high_rentals": 709.3341048263699,
+          "low_rentals": 497.97953584996014,
+          "high_rentals": 709.330073785948,
           "comparable_typical": 729.0,
           "delta_vs_comparable": -126.42164573855871,
           "within_day_lift": 364.77536352456264,
@@ -7548,8 +7525,8 @@
           "hr": 18,
           "hour_label": "6:00 PM",
           "expected_rentals": 585.2241692647547,
-          "low_rentals": 488.36553028956314,
-          "high_rentals": 692.2389831947539,
+          "low_rentals": 486.2100379918174,
+          "high_rentals": 689.7721663075549,
           "comparable_typical": 709.0,
           "delta_vs_comparable": -123.77583073524534,
           "within_day_lift": 361.38637058724635,
@@ -7573,8 +7550,8 @@
           "hr": 8,
           "hour_label": "8:00 AM",
           "expected_rentals": 529.4246913268111,
-          "low_rentals": 427.32901792461104,
-          "high_rentals": 627.4248380002589,
+          "low_rentals": 424.4769330235456,
+          "high_rentals": 629.4393136473769,
           "comparable_typical": 668.0,
           "delta_vs_comparable": -138.57530867318894,
           "within_day_lift": 339.1856571949034,
@@ -7597,7 +7574,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~529 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~603 rentals). Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~529 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~603 rentals)."
       }
     },
     "chronos_bolt": {
@@ -7708,15 +7685,14 @@
       "comparable_day_total": 6171.951317310333,
       "delta_vs_comparable": -1234.0443996727681,
       "uncertainty": {
-        "level": "Low",
-        "risk_score": 3,
+        "level": "Moderate",
+        "risk_score": 1,
         "day_low": 3326.4899775271897,
         "day_high": 6880.528704721704,
         "reasons": [
-          "Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Wide uncertainty range (3,326 to 6,881 daily rentals) reflects higher hour-to-hour volatility."
+          "Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
         ],
-        "summary_sentence": "Lower forecast reliability (3,326\u20136,881 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Wide uncertainty range (3,326 to 6,881 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Moderate forecast reliability (3,326\u20136,881 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
       },
       "day_drivers": [
         {
@@ -7854,7 +7830,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~591 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~548 rentals). Wet weather expected roughly 3:00 AM\u20138:00 PM; keep extra fleet capacity near covered transit stops rather than recreational parks. Because confidence is Low today, hold one flexible float van and check 7:00\u20139:00 AM live dock utilization before committing afternoon redistribution."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~591 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~548 rentals). Wet weather expected roughly 3:00 AM\u20138:00 PM; keep extra fleet capacity near covered transit stops rather than recreational parks. Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
       }
     },
     "baseline": {
@@ -7867,15 +7843,14 @@
       "delta_vs_comparable": -1033.0,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 5,
+        "risk_score": 3,
         "day_low": 3229.4566653393567,
         "day_high": 7870.4647323033305,
         "reasons": [
           "Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Wide uncertainty range (3,229 to 7,870 daily rentals) reflects higher hour-to-hour volatility.",
           "Model blind spot: the repeat-last-week rule ignores tomorrow's holiday status and weather changes."
         ],
-        "summary_sentence": "Lower forecast reliability (3,229\u20137,870 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Wide uncertainty range (3,229 to 7,870 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Lower forecast reliability (3,229\u20137,870 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Model blind spot: the repeat-last-week rule ignores tomorrow's holiday status and weather changes."
       },
       "day_drivers": [
         {
@@ -7965,15 +7940,14 @@
       "comparable_day_total": 6565.0,
       "delta_vs_comparable": -2217.849263899836,
       "uncertainty": {
-        "level": "Low",
-        "risk_score": 3,
-        "day_low": 2571.6955199171975,
-        "day_high": 6548.759140388369,
+        "level": "Moderate",
+        "risk_score": 1,
+        "day_low": 2575.69564124053,
+        "day_high": 6554.95539864841,
         "reasons": [
-          "Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Wide uncertainty range (2,572 to 6,549 daily rentals) reflects higher hour-to-hour volatility."
+          "Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
         ],
-        "summary_sentence": "Lower forecast reliability (2,572\u20136,549 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Wide uncertainty range (2,572 to 6,549 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Moderate forecast reliability (2,576\u20136,555 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
       },
       "day_drivers": [
         {
@@ -8007,8 +7981,8 @@
           "hr": 17,
           "hour_label": "5:00 PM",
           "expected_rentals": 556.2806534284541,
-          "low_rentals": 448.6451423230084,
-          "high_rentals": 659.792660458143,
+          "low_rentals": 460.86264682534824,
+          "high_rentals": 660.3432350225656,
           "comparable_typical": 738.0,
           "delta_vs_comparable": -181.71934657154588,
           "within_day_lift": 364.7753635179198,
@@ -8032,8 +8006,8 @@
           "hr": 8,
           "hour_label": "8:00 AM",
           "expected_rentals": 528.1727271453451,
-          "low_rentals": 420.9424620645902,
-          "high_rentals": 631.4206213589856,
+          "low_rentals": 417.0977357351782,
+          "high_rentals": 633.633568757386,
           "comparable_typical": 654.0,
           "delta_vs_comparable": -125.8272728546549,
           "within_day_lift": 339.18565719475663,
@@ -8057,8 +8031,8 @@
           "hr": 18,
           "hour_label": "6:00 PM",
           "expected_rentals": 482.0254434069724,
-          "low_rentals": 380.01983391516404,
-          "high_rentals": 584.9927666953039,
+          "low_rentals": 377.8068432490162,
+          "high_rentals": 586.9587777452293,
           "comparable_typical": 706.0,
           "delta_vs_comparable": -223.97455659302761,
           "within_day_lift": 361.38637059340095,
@@ -8081,7 +8055,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~528 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~556 rentals). Wet weather expected roughly 3:00 AM\u20138:00 PM; keep extra fleet capacity near covered transit stops rather than recreational parks. Because confidence is Low today, hold one flexible float van and check 7:00\u20139:00 AM live dock utilization before committing afternoon redistribution."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~528 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~556 rentals). Wet weather expected roughly 3:00 AM\u20138:00 PM; keep extra fleet capacity near covered transit stops rather than recreational parks. Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
       }
     },
     "chronos_bolt": {
@@ -8094,7 +8068,7 @@
       "delta_vs_comparable": -1160.5289459228516,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 4,
+        "risk_score": 3,
         "day_low": 4181.7802734375,
         "day_high": 6631.736328125,
         "reasons": [
@@ -8194,7 +8168,7 @@
       "delta_vs_comparable": -3080.725640842393,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 3,
+        "risk_score": 2,
         "day_low": 732.0917669503283,
         "day_high": 7207.183663854757,
         "reasons": [
@@ -8352,15 +8326,14 @@
       "delta_vs_comparable": -609.0,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 5,
+        "risk_score": 3,
         "day_low": 3285.434644978688,
         "day_high": 7949.4647323033305,
         "reasons": [
           "Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Wide uncertainty range (3,285 to 7,949 daily rentals) reflects higher hour-to-hour volatility.",
           "Model blind spot: the repeat-last-week rule ignores tomorrow's holiday status and weather changes."
         ],
-        "summary_sentence": "Lower forecast reliability (3,285\u20137,949 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Wide uncertainty range (3,285 to 7,949 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Lower forecast reliability (3,285\u20137,949 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Model blind spot: the repeat-last-week rule ignores tomorrow's holiday status and weather changes."
       },
       "day_drivers": [
         {
@@ -8450,15 +8423,14 @@
       "comparable_day_total": 6220.0,
       "delta_vs_comparable": -1360.5398731550695,
       "uncertainty": {
-        "level": "Low",
-        "risk_score": 3,
-        "day_low": 3015.945878869433,
-        "day_high": 6987.18665624896,
+        "level": "Moderate",
+        "risk_score": 1,
+        "day_low": 2994.031811511521,
+        "day_high": 7017.511519102754,
         "reasons": [
-          "Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Wide uncertainty range (3,016 to 6,987 daily rentals) reflects higher hour-to-hour volatility."
+          "Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
         ],
-        "summary_sentence": "Lower forecast reliability (3,016\u20136,987 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Wide uncertainty range (3,016 to 6,987 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Moderate forecast reliability (2,994\u20137,018 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
       },
       "day_drivers": [
         {
@@ -8492,8 +8464,8 @@
           "hr": 17,
           "hour_label": "5:00 PM",
           "expected_rentals": 572.281282562326,
-          "low_rentals": 464.1935720606956,
-          "high_rentals": 672.5104731819251,
+          "low_rentals": 467.70858616092806,
+          "high_rentals": 678.7187238791403,
           "comparable_typical": 653.5,
           "delta_vs_comparable": -81.21871743767394,
           "within_day_lift": 364.7753635197097,
@@ -8517,8 +8489,8 @@
           "hr": 18,
           "hour_label": "6:00 PM",
           "expected_rentals": 556.9960034524274,
-          "low_rentals": 453.56486786929844,
-          "high_rentals": 661.0122890695004,
+          "low_rentals": 456.2970814702673,
+          "high_rentals": 662.156683479603,
           "comparable_typical": 560.0,
           "delta_vs_comparable": -3.0039965475725694,
           "within_day_lift": 361.38637059035256,
@@ -8542,8 +8514,8 @@
           "hr": 8,
           "hour_label": "8:00 AM",
           "expected_rentals": 547.3518574895784,
-          "low_rentals": 446.78211442356957,
-          "high_rentals": 649.54105106313,
+          "low_rentals": 434.8449765785103,
+          "high_rentals": 650.8939938771277,
           "comparable_typical": 638.5,
           "delta_vs_comparable": -91.14814251042162,
           "within_day_lift": 339.1856571897505,
@@ -8566,7 +8538,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Two-Wave Commuter Rebalancing",
-        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~547 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~572 rentals). Wet weather expected roughly 12:00 AM\u20135:00 AM; keep extra fleet capacity near covered transit stops rather than recreational parks. Because confidence is Low today, hold one flexible float van and check 7:00\u20139:00 AM live dock utilization before committing afternoon redistribution."
+        "recommendation": "Pre-stage bikes at residential and rail-feeder hubs between 6:00 AM and 7:00 AM ahead of the 8:00 AM morning commute (~547 rentals). Then run reverse rebalancing from office corridors back toward residential/transit docks between 1:00 PM and 4:00 PM before the 5:00 PM evening rush (~572 rentals). Wet weather expected roughly 12:00 AM\u20135:00 AM; keep extra fleet capacity near covered transit stops rather than recreational parks. Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
       }
     },
     "chronos_bolt": {
@@ -8579,15 +8551,14 @@
       "delta_vs_comparable": -1566.4907760620117,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 5,
+        "risk_score": 3,
         "day_low": 2649.78955078125,
         "day_high": 6577.2529296875,
         "reasons": [
           "Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Wide uncertainty range (2,650 to 6,577 daily rentals) reflects higher hour-to-hour volatility.",
           "Model blind spot: this univariate time-series model does not observe tomorrow's weather forecast or holiday flag."
         ],
-        "summary_sentence": "Lower forecast reliability (2,650\u20136,577 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Wide uncertainty range (2,650 to 6,577 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Lower forecast reliability (2,650\u20136,577 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Model blind spot: this univariate time-series model does not observe tomorrow's weather forecast or holiday flag."
       },
       "day_drivers": [
         {
@@ -8684,10 +8655,10 @@
         "day_low": 2148.7753756292636,
         "day_high": 6042.596297985433,
         "reasons": [
-          "Strong gusts forecasted (up to 41 km/h, top 5% windiest historical conditions).",
+          "Strong gusts forecasted (up to 41 km/h, windiest historical tier).",
           "Wide uncertainty range (2,149 to 6,043 daily rentals) reflects higher hour-to-hour volatility."
         ],
-        "summary_sentence": "Lower forecast reliability (2,149\u20136,043 expected range): Strong gusts forecasted (up to 41 km/h, top 5% windiest historical conditions). Wide uncertainty range (2,149 to 6,043 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Lower forecast reliability (2,149\u20136,043 expected range): Strong gusts forecasted (up to 41 km/h, windiest historical tier). Wide uncertainty range (2,149 to 6,043 daily rentals) reflects higher hour-to-hour volatility."
       },
       "day_drivers": [
         {
@@ -8843,15 +8814,14 @@
       "comparable_day_total": 6417.5,
       "delta_vs_comparable": -1370.5,
       "uncertainty": {
-        "level": "Low",
-        "risk_score": 2,
+        "level": "Moderate",
+        "risk_score": 1,
         "day_low": 2891.2122919738367,
         "day_high": 7385.464732303331,
         "reasons": [
-          "Strong gusts forecasted (up to 41 km/h, top 5% windiest historical conditions).",
-          "Wide uncertainty range (2,891 to 7,385 daily rentals) reflects higher hour-to-hour volatility."
+          "Strong gusts forecasted (up to 41 km/h, windiest historical tier)."
         ],
-        "summary_sentence": "Lower forecast reliability (2,891\u20137,385 expected range): Strong gusts forecasted (up to 41 km/h, top 5% windiest historical conditions). Wide uncertainty range (2,891 to 7,385 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Moderate forecast reliability (2,891\u20137,385 expected range): Strong gusts forecasted (up to 41 km/h, windiest historical tier)."
       },
       "day_drivers": [
         {
@@ -8929,7 +8899,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Single Midday Leisure & Shopping Wave",
-        "recommendation": "Demand builds steadily into a broad afternoon peak around 1:00 PM (~456 rentals) with elevated activity through 4:00 PM (~413 rentals). Finish stocking parks, downtown dining, and waterfront stations by 12:00 PM, and leave docks open near major transit stops for late-day returns. Because confidence is Low today, hold one flexible float van and check 7:00\u20139:00 AM live dock utilization before committing afternoon redistribution."
+        "recommendation": "Demand builds steadily into a broad afternoon peak around 1:00 PM (~456 rentals) with elevated activity through 4:00 PM (~413 rentals). Finish stocking parks, downtown dining, and waterfront stations by 12:00 PM, and leave docks open near major transit stops for late-day returns. Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
       }
     },
     "prophet": {
@@ -8941,15 +8911,14 @@
       "comparable_day_total": 6417.5,
       "delta_vs_comparable": -2173.8260493243215,
       "uncertainty": {
-        "level": "Low",
-        "risk_score": 2,
-        "day_low": 2481.1065341533576,
-        "day_high": 6706.393476652032,
+        "level": "Moderate",
+        "risk_score": 1,
+        "day_low": 2486.9276801305923,
+        "day_high": 6692.641257303334,
         "reasons": [
-          "Strong gusts forecasted (up to 41 km/h, top 5% windiest historical conditions).",
-          "Wide uncertainty range (2,481 to 6,706 daily rentals) reflects higher hour-to-hour volatility."
+          "Strong gusts forecasted (up to 41 km/h, windiest historical tier)."
         ],
-        "summary_sentence": "Lower forecast reliability (2,481\u20136,706 expected range): Strong gusts forecasted (up to 41 km/h, top 5% windiest historical conditions). Wide uncertainty range (2,481 to 6,706 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Moderate forecast reliability (2,487\u20136,693 expected range): Strong gusts forecasted (up to 41 km/h, windiest historical tier)."
       },
       "day_drivers": [
         {
@@ -8983,8 +8952,8 @@
           "hr": 13,
           "hour_label": "1:00 PM",
           "expected_rentals": 401.99647818412893,
-          "low_rentals": 293.48638897854846,
-          "high_rentals": 503.95626859552755,
+          "low_rentals": 303.6037413833385,
+          "high_rentals": 497.0229718160157,
           "comparable_typical": 533.0,
           "delta_vs_comparable": -131.00352181587107,
           "within_day_lift": 211.37361748473955,
@@ -9008,8 +8977,8 @@
           "hr": 12,
           "hour_label": "12:00 PM",
           "expected_rentals": 399.6886575245942,
-          "low_rentals": 293.62581474034164,
-          "high_rentals": 499.13308500886785,
+          "low_rentals": 295.14917853518267,
+          "high_rentals": 491.4268612063753,
           "comparable_typical": 538.5,
           "delta_vs_comparable": -138.8113424754058,
           "within_day_lift": 208.53206150994137,
@@ -9033,8 +9002,8 @@
           "hr": 14,
           "hour_label": "2:00 PM",
           "expected_rentals": 394.40865923255467,
-          "low_rentals": 284.7352155963533,
-          "high_rentals": 501.83200540372474,
+          "low_rentals": 289.5116262501698,
+          "high_rentals": 496.2811250673248,
           "comparable_typical": 544.5,
           "delta_vs_comparable": -150.09134076744533,
           "within_day_lift": 204.34428296330958,
@@ -9057,7 +9026,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Single Midday Leisure & Shopping Wave",
-        "recommendation": "Demand builds steadily into a broad afternoon peak around 1:00 PM (~402 rentals) with elevated activity through 4:00 PM (~366 rentals). Finish stocking parks, downtown dining, and waterfront stations by 12:00 PM, and leave docks open near major transit stops for late-day returns. Because confidence is Low today, hold one flexible float van and check 7:00\u20139:00 AM live dock utilization before committing afternoon redistribution."
+        "recommendation": "Demand builds steadily into a broad afternoon peak around 1:00 PM (~402 rentals) with elevated activity through 4:00 PM (~366 rentals). Finish stocking parks, downtown dining, and waterfront stations by 12:00 PM, and leave docks open near major transit stops for late-day returns. Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
       }
     },
     "chronos_bolt": {
@@ -9069,15 +9038,14 @@
       "comparable_day_total": 6417.5,
       "delta_vs_comparable": -3262.256202697754,
       "uncertainty": {
-        "level": "Low",
-        "risk_score": 2,
+        "level": "Moderate",
+        "risk_score": 1,
         "day_low": 1688.961669921875,
         "day_high": 4770.15771484375,
         "reasons": [
-          "Strong gusts forecasted (up to 41 km/h, top 5% windiest historical conditions).",
-          "Wide uncertainty range (1,689 to 4,770 daily rentals) reflects higher hour-to-hour volatility."
+          "Strong gusts forecasted (up to 41 km/h, windiest historical tier)."
         ],
-        "summary_sentence": "Lower forecast reliability (1,689\u20134,770 expected range): Strong gusts forecasted (up to 41 km/h, top 5% windiest historical conditions). Wide uncertainty range (1,689 to 4,770 daily rentals) reflects higher hour-to-hour volatility."
+        "summary_sentence": "Moderate forecast reliability (1,689\u20134,770 expected range): Strong gusts forecasted (up to 41 km/h, windiest historical tier)."
       },
       "day_drivers": [
         {
@@ -9155,7 +9123,7 @@
       ],
       "operator_recommendation": {
         "strategy": "Single Midday Leisure & Shopping Wave",
-        "recommendation": "Demand builds steadily into a broad afternoon peak around 1:00 PM (~301 rentals) with elevated activity through 4:00 PM (~265 rentals). Finish stocking parks, downtown dining, and waterfront stations by 12:00 PM, and leave docks open near major transit stops for late-day returns. Because confidence is Low today, hold one flexible float van and check 7:00\u20139:00 AM live dock utilization before committing afternoon redistribution."
+        "recommendation": "Demand builds steadily into a broad afternoon peak around 1:00 PM (~301 rentals) with elevated activity through 4:00 PM (~265 rentals). Finish stocking parks, downtown dining, and waterfront stations by 12:00 PM, and leave docks open near major transit stops for late-day returns. Confidence is Moderate\u2014monitor morning turnout and adjust afternoon dock targets by \u00b115%."
       }
     }
   },
@@ -9434,15 +9402,14 @@
       "delta_vs_comparable": -1804.9641018513666,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 3,
-        "day_low": 2249.080813227193,
-        "day_high": 6014.818188322426,
+        "risk_score": 2,
+        "day_low": 2248.7657361052034,
+        "day_high": 6029.819512368787,
         "reasons": [
           "Unusually cold forecast for this time of year (daily average around 9\u00b0C), near the coldest 5% of historical days.",
-          "Yesterday's observed ridership was 73% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown.",
-          "Wide uncertainty range (2,249 to 6,015 daily rentals) reflects higher hour-to-hour volatility."
+          "Yesterday's observed ridership was 73% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown."
         ],
-        "summary_sentence": "Lower forecast reliability (2,249\u20136,015 expected range): Unusually cold forecast for this time of year (daily average around 9\u00b0C), near the coldest 5% of historical days. Yesterday's observed ridership was 73% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown."
+        "summary_sentence": "Lower forecast reliability (2,249\u20136,030 expected range): Unusually cold forecast for this time of year (daily average around 9\u00b0C), near the coldest 5% of historical days. Yesterday's observed ridership was 73% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown."
       },
       "day_drivers": [
         {
@@ -9476,8 +9443,8 @@
           "hr": 13,
           "hour_label": "1:00 PM",
           "expected_rentals": 386.5294983242961,
-          "low_rentals": 278.31289251451636,
-          "high_rentals": 494.28810499392785,
+          "low_rentals": 277.72769781004916,
+          "high_rentals": 489.2262094342476,
           "comparable_typical": 483.0,
           "delta_vs_comparable": -96.47050167570387,
           "within_day_lift": 211.37361748497872,
@@ -9501,8 +9468,8 @@
           "hr": 12,
           "hour_label": "12:00 PM",
           "expected_rentals": 384.2618773342248,
-          "low_rentals": 281.4747138982578,
-          "high_rentals": 489.36740568595906,
+          "low_rentals": 279.5926326180027,
+          "high_rentals": 495.800482733766,
           "comparable_typical": 502.0,
           "delta_vs_comparable": -117.73812266577522,
           "within_day_lift": 208.53206150924987,
@@ -9526,8 +9493,8 @@
           "hr": 14,
           "hour_label": "2:00 PM",
           "expected_rentals": 378.96146050906617,
-          "low_rentals": 278.13109918054045,
-          "high_rentals": 484.956969742882,
+          "low_rentals": 276.494129691425,
+          "high_rentals": 478.7835289339765,
           "comparable_typical": 501.0,
           "delta_vs_comparable": -122.03853949093383,
           "within_day_lift": 204.34428296359198,
@@ -9830,14 +9797,13 @@
       "delta_vs_comparable": -1351.0,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 7,
+        "risk_score": 6,
         "day_low": 2318.4515623730704,
         "day_high": 6923.464732303331,
         "reasons": [
           "Day adjacent to a public holiday \u2014 commuter demand often drops sharply even when scheduled as a standard workday.",
           "Extended rain or snow is forecasted (9 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
           "Yesterday's observed ridership was 68% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown.",
-          "Wide uncertainty range (2,318 to 6,923 daily rentals) reflects higher hour-to-hour volatility.",
           "Model blind spot: the repeat-last-week rule ignores tomorrow's holiday status and weather changes."
         ],
         "summary_sentence": "Lower forecast reliability (2,318\u20136,923 expected range): Day adjacent to a public holiday \u2014 commuter demand often drops sharply even when scheduled as a standard workday. Extended rain or snow is forecasted (9 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
@@ -9932,15 +9898,15 @@
       "uncertainty": {
         "level": "Low",
         "risk_score": 5,
-        "day_low": 1827.4500951367431,
-        "day_high": 5165.248103099277,
+        "day_low": 1799.805567989735,
+        "day_high": 5139.9643297754465,
         "reasons": [
           "Day adjacent to a public holiday \u2014 commuter demand often drops sharply even when scheduled as a standard workday.",
           "Extended rain or snow is forecasted (9 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
           "Yesterday's observed ridership was 68% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown.",
-          "Wide uncertainty range (1,827 to 5,165 daily rentals) reflects higher hour-to-hour volatility."
+          "Wide uncertainty range (1,800 to 5,140 daily rentals) reflects higher hour-to-hour volatility."
         ],
-        "summary_sentence": "Lower forecast reliability (1,827\u20135,165 expected range): Day adjacent to a public holiday \u2014 commuter demand often drops sharply even when scheduled as a standard workday. Extended rain or snow is forecasted (9 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
+        "summary_sentence": "Lower forecast reliability (1,800\u20135,140 expected range): Day adjacent to a public holiday \u2014 commuter demand often drops sharply even when scheduled as a standard workday. Extended rain or snow is forecasted (9 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
       },
       "day_drivers": [
         {
@@ -9974,8 +9940,8 @@
           "hr": 18,
           "hour_label": "6:00 PM",
           "expected_rentals": 492.5919708436322,
-          "low_rentals": 395.358479351367,
-          "high_rentals": 598.1857259838246,
+          "low_rentals": 388.0039351019341,
+          "high_rentals": 606.4961806250038,
           "comparable_typical": 680.0,
           "delta_vs_comparable": -187.40802915636777,
           "within_day_lift": 361.3863705904105,
@@ -9999,8 +9965,8 @@
           "hr": 8,
           "hour_label": "8:00 AM",
           "expected_rentals": 473.72020539202094,
-          "low_rentals": 372.378656518606,
-          "high_rentals": 578.4032786345274,
+          "low_rentals": 372.9540602124908,
+          "high_rentals": 573.9628067533731,
           "comparable_typical": 617.0,
           "delta_vs_comparable": -143.27979460797906,
           "within_day_lift": 339.1856571919733,
@@ -10024,8 +9990,8 @@
           "hr": 17,
           "hour_label": "5:00 PM",
           "expected_rentals": 420.0034397730989,
-          "low_rentals": 316.04115346789143,
-          "high_rentals": 521.324181168084,
+          "low_rentals": 304.92793528767595,
+          "high_rentals": 526.9548999730468,
           "comparable_typical": 723.0,
           "delta_vs_comparable": -302.9965602269011,
           "within_day_lift": 364.7753635187494,
@@ -10164,7 +10130,7 @@
       "delta_vs_comparable": -3706.4892351686854,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 6,
+        "risk_score": 5,
         "day_low": 21.662176487474138,
         "day_high": 6405.518029304047,
         "reasons": [
@@ -10336,14 +10302,13 @@
       "delta_vs_comparable": -238.0,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 8,
+        "risk_score": 6,
         "day_low": 3274.4566653393567,
         "day_high": 7895.4647323033305,
         "reasons": [
           "Official public holiday \u2014 the historical record contains only 20 holidays (2.8% of days), and winter holidays experience much sharper ridership drops than warm-weather holidays.",
           "Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
           "Yesterday's observed ridership was 85% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown.",
-          "Wide uncertainty range (3,274 to 7,895 daily rentals) reflects higher hour-to-hour volatility.",
           "Model blind spot: the repeat-last-week rule ignores tomorrow's holiday status and weather changes."
         ],
         "summary_sentence": "Lower forecast reliability (3,274\u20137,895 expected range): Official public holiday \u2014 the historical record contains only 20 holidays (2.8% of days), and winter holidays experience much sharper ridership drops than warm-weather holidays. Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
@@ -10437,16 +10402,15 @@
       "delta_vs_comparable": -2474.711546411507,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 6,
-        "day_low": 2038.2449883803563,
-        "day_high": 5226.973462668512,
+        "risk_score": 4,
+        "day_low": 2026.5476806902175,
+        "day_high": 5209.861216859523,
         "reasons": [
           "Official public holiday \u2014 the historical record contains only 20 holidays (2.8% of days), and winter holidays experience much sharper ridership drops than warm-weather holidays.",
           "Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Yesterday's observed ridership was 85% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown.",
-          "Wide uncertainty range (2,038 to 5,227 daily rentals) reflects higher hour-to-hour volatility."
+          "Yesterday's observed ridership was 85% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown."
         ],
-        "summary_sentence": "Lower forecast reliability (2,038\u20135,227 expected range): Official public holiday \u2014 the historical record contains only 20 holidays (2.8% of days), and winter holidays experience much sharper ridership drops than warm-weather holidays. Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
+        "summary_sentence": "Lower forecast reliability (2,027\u20135,210 expected range): Official public holiday \u2014 the historical record contains only 20 holidays (2.8% of days), and winter holidays experience much sharper ridership drops than warm-weather holidays. Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
       },
       "day_drivers": [
         {
@@ -10486,8 +10450,8 @@
           "hr": 13,
           "hour_label": "1:00 PM",
           "expected_rentals": 365.56839569609537,
-          "low_rentals": 263.7697675349455,
-          "high_rentals": 476.2398213094171,
+          "low_rentals": 258.89506738156547,
+          "high_rentals": 465.12326383616147,
           "comparable_typical": 239.0,
           "delta_vs_comparable": 126.56839569609537,
           "within_day_lift": 211.37361748446202,
@@ -10511,8 +10475,8 @@
           "hr": 12,
           "hour_label": "12:00 PM",
           "expected_rentals": 362.5516725068342,
-          "low_rentals": 255.09497638316577,
-          "high_rentals": 467.53857295250964,
+          "low_rentals": 256.49096271237795,
+          "high_rentals": 466.9005595177167,
           "comparable_typical": 248.0,
           "delta_vs_comparable": 114.55167250683422,
           "within_day_lift": 208.53206151009186,
@@ -10536,8 +10500,8 @@
           "hr": 15,
           "hour_label": "3:00 PM",
           "expected_rentals": 361.92159074591547,
-          "low_rentals": 252.33281379052994,
-          "high_rentals": 468.9647204309459,
+          "low_rentals": 254.6336461303148,
+          "high_rentals": 466.9833131572321,
           "comparable_typical": 244.5,
           "delta_vs_comparable": 117.42159074591547,
           "within_day_lift": 193.95653158862922,
@@ -10573,7 +10537,7 @@
       "delta_vs_comparable": -3891.4155807495117,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 8,
+        "risk_score": 7,
         "day_low": 567.8080444335938,
         "day_high": 4217.61376953125,
         "reasons": [
@@ -10676,13 +10640,12 @@
       "delta_vs_comparable": -4707.399364616212,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 6,
+        "risk_score": 5,
         "day_low": 75.45080007095468,
         "day_high": 5722.378349260217,
         "reasons": [
           "Day adjacent to a public holiday \u2014 commuter demand often drops sharply even when scheduled as a standard workday.",
           "Extended rain or snow is forecasted (12 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Strong gusts forecasted (up to 28 km/h, top 5% windiest historical conditions).",
           "Yesterday's observed ridership was 83% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown.",
           "Wide uncertainty range (75 to 5,722 daily rentals) reflects higher hour-to-hour volatility."
         ],
@@ -10849,15 +10812,13 @@
       "delta_vs_comparable": -944.0,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 8,
+        "risk_score": 6,
         "day_low": 2965.4566653393567,
         "day_high": 7605.4647323033305,
         "reasons": [
           "Day adjacent to a public holiday \u2014 commuter demand often drops sharply even when scheduled as a standard workday.",
           "Extended rain or snow is forecasted (12 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Strong gusts forecasted (up to 28 km/h, top 5% windiest historical conditions).",
           "Yesterday's observed ridership was 83% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown.",
-          "Wide uncertainty range (2,965 to 7,605 daily rentals) reflects higher hour-to-hour volatility.",
           "Model blind spot: the repeat-last-week rule ignores tomorrow's holiday status and weather changes."
         ],
         "summary_sentence": "Lower forecast reliability (2,965\u20137,605 expected range): Day adjacent to a public holiday \u2014 commuter demand often drops sharply even when scheduled as a standard workday. Extended rain or snow is forecasted (12 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
@@ -10951,17 +10912,16 @@
       "delta_vs_comparable": -3496.05647882318,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 6,
-        "day_low": 1472.7918901625299,
-        "day_high": 4736.523941550811,
+        "risk_score": 5,
+        "day_low": 1479.7523638391756,
+        "day_high": 4758.998112937947,
         "reasons": [
           "Day adjacent to a public holiday \u2014 commuter demand often drops sharply even when scheduled as a standard workday.",
           "Extended rain or snow is forecasted (12 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Strong gusts forecasted (up to 28 km/h, top 5% windiest historical conditions).",
           "Yesterday's observed ridership was 83% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown.",
-          "Wide uncertainty range (1,473 to 4,737 daily rentals) reflects higher hour-to-hour volatility."
+          "Wide uncertainty range (1,480 to 4,759 daily rentals) reflects higher hour-to-hour volatility."
         ],
-        "summary_sentence": "Lower forecast reliability (1,473\u20134,737 expected range): Day adjacent to a public holiday \u2014 commuter demand often drops sharply even when scheduled as a standard workday. Extended rain or snow is forecasted (12 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
+        "summary_sentence": "Lower forecast reliability (1,480\u20134,759 expected range): Day adjacent to a public holiday \u2014 commuter demand often drops sharply even when scheduled as a standard workday. Extended rain or snow is forecasted (12 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down."
       },
       "day_drivers": [
         {
@@ -10995,8 +10955,8 @@
           "hr": 17,
           "hour_label": "5:00 PM",
           "expected_rentals": 485.5786377231668,
-          "low_rentals": 380.14673084450925,
-          "high_rentals": 587.463097333304,
+          "low_rentals": 379.1678722974128,
+          "high_rentals": 587.2376771180427,
           "comparable_typical": 729.0,
           "delta_vs_comparable": -243.42136227683318,
           "within_day_lift": 364.7753635138965,
@@ -11020,8 +10980,8 @@
           "hr": 18,
           "hour_label": "6:00 PM",
           "expected_rentals": 436.34342910944224,
-          "low_rentals": 328.1549158706557,
-          "high_rentals": 545.5669363975804,
+          "low_rentals": 335.50499191372626,
+          "high_rentals": 536.9685616612531,
           "comparable_typical": 709.0,
           "delta_vs_comparable": -272.65657089055776,
           "within_day_lift": 361.38637058583777,
@@ -11045,8 +11005,8 @@
           "hr": 8,
           "hour_label": "8:00 AM",
           "expected_rentals": 396.18853125758153,
-          "low_rentals": 297.81382253427967,
-          "high_rentals": 503.630465032506,
+          "low_rentals": 299.69754279308967,
+          "high_rentals": 502.6003799873393,
           "comparable_typical": 668.0,
           "delta_vs_comparable": -271.81146874241847,
           "within_day_lift": 339.18565719434275,
@@ -11082,13 +11042,12 @@
       "delta_vs_comparable": -4802.465309143066,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 8,
+        "risk_score": 7,
         "day_low": 584.3134765625,
         "day_high": 3348.11083984375,
         "reasons": [
           "Day adjacent to a public holiday \u2014 commuter demand often drops sharply even when scheduled as a standard workday.",
           "Extended rain or snow is forecasted (12 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Strong gusts forecasted (up to 28 km/h, top 5% windiest historical conditions).",
           "Yesterday's observed ridership was 83% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown.",
           "Wide uncertainty range (584 to 3,348 daily rentals) reflects higher hour-to-hour volatility.",
           "Model blind spot: this univariate time-series model does not observe tomorrow's weather forecast or holiday flag."
@@ -11192,7 +11151,7 @@
         "reasons": [
           "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
           "Unusually cold forecast for this time of year (daily average around 9\u00b0C), near the coldest 5% of historical days.",
-          "Strong gusts forecasted (up to 37 km/h, top 5% windiest historical conditions).",
+          "Strong gusts forecasted (up to 37 km/h, windiest historical tier).",
           "Yesterday's observed ridership was 93% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown.",
           "Wide uncertainty range (15 to 5,387 daily rentals) reflects higher hour-to-hour volatility."
         ],
@@ -11359,7 +11318,7 @@
         "reasons": [
           "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
           "Unusually cold forecast for this time of year (daily average around 9\u00b0C), near the coldest 5% of historical days.",
-          "Strong gusts forecasted (up to 37 km/h, top 5% windiest historical conditions).",
+          "Strong gusts forecasted (up to 37 km/h, windiest historical tier).",
           "Yesterday's observed ridership was 93% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown.",
           "Wide uncertainty range (2,050 to 6,466 daily rentals) reflects higher hour-to-hour volatility.",
           "Model blind spot: the repeat-last-week rule ignores tomorrow's holiday status and weather changes."
@@ -11455,17 +11414,16 @@
       "delta_vs_comparable": -2640.4251952702602,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 5,
-        "day_low": 2239.9872564467123,
-        "day_high": 5901.9858301707645,
+        "risk_score": 4,
+        "day_low": 2265.646325055521,
+        "day_high": 5879.60163696694,
         "reasons": [
           "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
           "Unusually cold forecast for this time of year (daily average around 9\u00b0C), near the coldest 5% of historical days.",
-          "Strong gusts forecasted (up to 37 km/h, top 5% windiest historical conditions).",
-          "Yesterday's observed ridership was 93% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown.",
-          "Wide uncertainty range (2,240 to 5,902 daily rentals) reflects higher hour-to-hour volatility."
+          "Strong gusts forecasted (up to 37 km/h, windiest historical tier).",
+          "Yesterday's observed ridership was 93% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown."
         ],
-        "summary_sentence": "Lower forecast reliability (2,240\u20135,902 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Unusually cold forecast for this time of year (daily average around 9\u00b0C), near the coldest 5% of historical days."
+        "summary_sentence": "Lower forecast reliability (2,266\u20135,880 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Unusually cold forecast for this time of year (daily average around 9\u00b0C), near the coldest 5% of historical days."
       },
       "day_drivers": [
         {
@@ -11499,8 +11457,8 @@
           "hr": 17,
           "hour_label": "5:00 PM",
           "expected_rentals": 545.6337575173636,
-          "low_rentals": 442.5746181775613,
-          "high_rentals": 653.0412501647221,
+          "low_rentals": 439.8189752930068,
+          "high_rentals": 659.9075466192473,
           "comparable_typical": 738.0,
           "delta_vs_comparable": -192.36624248263638,
           "within_day_lift": 364.7753635156865,
@@ -11524,8 +11482,8 @@
           "hr": 18,
           "hour_label": "6:00 PM",
           "expected_rentals": 507.1640038621374,
-          "low_rentals": 407.94745014902514,
-          "high_rentals": 611.9771049318585,
+          "low_rentals": 407.14693184327126,
+          "high_rentals": 602.5181759140014,
           "comparable_typical": 706.0,
           "delta_vs_comparable": -198.8359961378626,
           "within_day_lift": 361.38637059199255,
@@ -11549,8 +11507,8 @@
           "hr": 8,
           "hour_label": "8:00 AM",
           "expected_rentals": 474.91705393429163,
-          "low_rentals": 370.8815180654378,
-          "high_rentals": 586.0879339675164,
+          "low_rentals": 372.1739161259732,
+          "high_rentals": 581.6885103578821,
           "comparable_typical": 654.0,
           "delta_vs_comparable": -179.08294606570837,
           "within_day_lift": 339.185657194196,
@@ -11592,7 +11550,7 @@
         "reasons": [
           "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
           "Unusually cold forecast for this time of year (daily average around 9\u00b0C), near the coldest 5% of historical days.",
-          "Strong gusts forecasted (up to 37 km/h, top 5% windiest historical conditions).",
+          "Strong gusts forecasted (up to 37 km/h, windiest historical tier).",
           "Yesterday's observed ridership was 93% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown.",
           "Wide uncertainty range (173 to 1,445 daily rentals) reflects higher hour-to-hour volatility.",
           "Model blind spot: this univariate time-series model does not observe tomorrow's weather forecast or holiday flag."
@@ -11948,15 +11906,14 @@
       "delta_vs_comparable": -2250.071930219026,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 3,
-        "day_low": 2297.5910774055665,
-        "day_high": 6251.495883106395,
+        "risk_score": 2,
+        "day_low": 2287.978006365086,
+        "day_high": 6226.956946415755,
         "reasons": [
           "Unusually cold forecast for this time of year (daily average around 9\u00b0C), near the coldest 5% of historical days.",
-          "Yesterday's observed ridership was 68% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown.",
-          "Wide uncertainty range (2,298 to 6,251 daily rentals) reflects higher hour-to-hour volatility."
+          "Yesterday's observed ridership was 68% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown."
         ],
-        "summary_sentence": "Lower forecast reliability (2,298\u20136,251 expected range): Unusually cold forecast for this time of year (daily average around 9\u00b0C), near the coldest 5% of historical days. Yesterday's observed ridership was 68% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown."
+        "summary_sentence": "Lower forecast reliability (2,288\u20136,227 expected range): Unusually cold forecast for this time of year (daily average around 9\u00b0C), near the coldest 5% of historical days. Yesterday's observed ridership was 68% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown."
       },
       "day_drivers": [
         {
@@ -11990,8 +11947,8 @@
           "hr": 17,
           "hour_label": "5:00 PM",
           "expected_rentals": 527.9773535126873,
-          "low_rentals": 424.5636057921825,
-          "high_rentals": 641.8564910178864,
+          "low_rentals": 419.09747450545274,
+          "high_rentals": 635.6771232215252,
           "comparable_typical": 653.5,
           "delta_vs_comparable": -125.52264648731273,
           "within_day_lift": 364.77536351747636,
@@ -12015,8 +11972,8 @@
           "hr": 18,
           "hour_label": "6:00 PM",
           "expected_rentals": 502.6436798831769,
-          "low_rentals": 401.8458756398031,
-          "high_rentals": 611.3660237431396,
+          "low_rentals": 407.4141029396686,
+          "high_rentals": 609.9976687320077,
           "comparable_typical": 560.0,
           "delta_vs_comparable": -57.3563201168231,
           "within_day_lift": 361.3863705889441,
@@ -12040,8 +11997,8 @@
           "hr": 8,
           "hour_label": "8:00 AM",
           "expected_rentals": 483.6366763938328,
-          "low_rentals": 370.5736089903646,
-          "high_rentals": 590.4002408118555,
+          "low_rentals": 380.26256180893586,
+          "high_rentals": 588.3459905439278,
           "comparable_typical": 638.5,
           "delta_vs_comparable": -154.86332360616723,
           "within_day_lift": 339.1856571891899,
@@ -12178,7 +12135,7 @@
       "delta_vs_comparable": -4029.9861472576067,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 5,
+        "risk_score": 4,
         "day_low": 625.5127972615566,
         "day_high": 4743.517505572992,
         "reasons": [
@@ -12344,7 +12301,7 @@
       "delta_vs_comparable": -4668.5,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 7,
+        "risk_score": 6,
         "day_low": 167.87665405821093,
         "day_high": 4087.4647323033314,
         "reasons": [
@@ -12445,16 +12402,16 @@
       "delta_vs_comparable": -3641.503524455672,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 5,
-        "day_low": 1327.9098827048701,
-        "day_high": 4989.8807510161705,
+        "risk_score": 4,
+        "day_low": 1328.892588911762,
+        "day_high": 5000.111335643804,
         "reasons": [
           "Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
           "Unusually cold forecast for this time of year (daily average around 8\u00b0C), near the coldest 5% of historical days.",
           "Yesterday's observed ridership was 50% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown.",
-          "Wide uncertainty range (1,328 to 4,990 daily rentals) reflects higher hour-to-hour volatility."
+          "Wide uncertainty range (1,329 to 5,000 daily rentals) reflects higher hour-to-hour volatility."
         ],
-        "summary_sentence": "Lower forecast reliability (1,328\u20134,990 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Unusually cold forecast for this time of year (daily average around 8\u00b0C), near the coldest 5% of historical days."
+        "summary_sentence": "Lower forecast reliability (1,329\u20135,000 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Unusually cold forecast for this time of year (daily average around 8\u00b0C), near the coldest 5% of historical days."
       },
       "day_drivers": [
         {
@@ -12488,8 +12445,8 @@
           "hr": 15,
           "hour_label": "3:00 PM",
           "expected_rentals": 318.8449038052704,
-          "low_rentals": 210.3409693033937,
-          "high_rentals": 424.9021260692865,
+          "low_rentals": 212.094745802783,
+          "high_rentals": 416.73683160948474,
           "comparable_typical": 527.0,
           "delta_vs_comparable": -208.1550961947296,
           "within_day_lift": 193.9565315882341,
@@ -12513,8 +12470,8 @@
           "hr": 16,
           "hour_label": "4:00 PM",
           "expected_rentals": 298.98242327562394,
-          "low_rentals": 191.90417205982155,
-          "high_rentals": 401.71882495744563,
+          "low_rentals": 199.03174365876308,
+          "high_rentals": 399.20836580506074,
           "comparable_typical": 495.5,
           "delta_vs_comparable": -196.51757672437606,
           "within_day_lift": 174.56105830440814,
@@ -12538,8 +12495,8 @@
           "hr": 17,
           "hour_label": "5:00 PM",
           "expected_rentals": 274.75408236120296,
-          "low_rentals": 168.26600684773135,
-          "high_rentals": 369.34049932489455,
+          "low_rentals": 165.3674333349402,
+          "high_rentals": 373.0530638340853,
           "comparable_typical": 471.0,
           "delta_vs_comparable": -196.24591763879704,
           "within_day_lift": 150.8223980958375,
@@ -12575,14 +12532,13 @@
       "delta_vs_comparable": -3698.065231323242,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 7,
+        "risk_score": 5,
         "day_low": 1646.4736328125,
         "day_high": 3941.31201171875,
         "reasons": [
           "Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
           "Unusually cold forecast for this time of year (daily average around 8\u00b0C), near the coldest 5% of historical days.",
           "Yesterday's observed ridership was 50% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown.",
-          "Wide uncertainty range (1,646 to 3,941 daily rentals) reflects higher hour-to-hour volatility.",
           "Model blind spot: this univariate time-series model does not observe tomorrow's weather forecast or holiday flag."
         ],
         "summary_sentence": "Lower forecast reliability (1,646\u20133,941 expected range): Extended rain or snow is forecasted (6 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Unusually cold forecast for this time of year (daily average around 8\u00b0C), near the coldest 5% of historical days."
@@ -12678,16 +12634,15 @@
       "delta_vs_comparable": -3808.979149511692,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 4,
+        "risk_score": 3,
         "day_low": 672.3930074683537,
         "day_high": 3477.1585033468605,
         "reasons": [
           "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Strong gusts forecasted (up to 30 km/h, top 5% windiest historical conditions).",
           "Yesterday's observed ridership was 79% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown.",
           "Wide uncertainty range (672 to 3,477 daily rentals) reflects higher hour-to-hour volatility."
         ],
-        "summary_sentence": "Lower forecast reliability (672\u20133,477 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Strong gusts forecasted (up to 30 km/h, top 5% windiest historical conditions)."
+        "summary_sentence": "Lower forecast reliability (672\u20133,477 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Yesterday's observed ridership was 79% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown."
       },
       "day_drivers": [
         {
@@ -12844,17 +12799,16 @@
       "delta_vs_comparable": -3744.0,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 6,
+        "risk_score": 5,
         "day_low": 238.71559792833972,
         "day_high": 4125.464732303331,
         "reasons": [
           "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Strong gusts forecasted (up to 30 km/h, top 5% windiest historical conditions).",
           "Yesterday's observed ridership was 79% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown.",
           "Wide uncertainty range (239 to 4,125 daily rentals) reflects higher hour-to-hour volatility.",
           "Model blind spot: the repeat-last-week rule ignores tomorrow's holiday status and weather changes."
         ],
-        "summary_sentence": "Lower forecast reliability (239\u20134,125 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Strong gusts forecasted (up to 30 km/h, top 5% windiest historical conditions)."
+        "summary_sentence": "Lower forecast reliability (239\u20134,125 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Yesterday's observed ridership was 79% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown."
       },
       "day_drivers": [
         {
@@ -12945,16 +12899,14 @@
       "delta_vs_comparable": -1812.1666320617778,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 4,
-        "day_low": 2232.233421808118,
-        "day_high": 6023.328880630096,
+        "risk_score": 2,
+        "day_low": 2228.841966336725,
+        "day_high": 6038.913971017102,
         "reasons": [
           "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Strong gusts forecasted (up to 30 km/h, top 5% windiest historical conditions).",
-          "Yesterday's observed ridership was 79% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown.",
-          "Wide uncertainty range (2,232 to 6,023 daily rentals) reflects higher hour-to-hour volatility."
+          "Yesterday's observed ridership was 79% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown."
         ],
-        "summary_sentence": "Lower forecast reliability (2,232\u20136,023 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Strong gusts forecasted (up to 30 km/h, top 5% windiest historical conditions)."
+        "summary_sentence": "Lower forecast reliability (2,229\u20136,039 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Yesterday's observed ridership was 79% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown."
       },
       "day_drivers": [
         {
@@ -12988,8 +12940,8 @@
           "hr": 13,
           "hour_label": "1:00 PM",
           "expected_rentals": 376.43586012285755,
-          "low_rentals": 275.0795339700719,
-          "high_rentals": 484.5247118800851,
+          "low_rentals": 280.03182109976837,
+          "high_rentals": 474.6992082540846,
           "comparable_typical": 483.0,
           "delta_vs_comparable": -106.56413987714245,
           "within_day_lift": 211.37361748473006,
@@ -13013,8 +12965,8 @@
           "hr": 12,
           "hour_label": "12:00 PM",
           "expected_rentals": 374.0231148562446,
-          "low_rentals": 274.9632705431658,
-          "high_rentals": 478.1442066230042,
+          "low_rentals": 262.6492024797853,
+          "high_rentals": 478.3936445357195,
           "comparable_typical": 502.0,
           "delta_vs_comparable": -127.9768851437554,
           "within_day_lift": 208.53206150880328,
@@ -13038,8 +12990,8 @@
           "hr": 14,
           "hour_label": "2:00 PM",
           "expected_rentals": 369.0131451688851,
-          "low_rentals": 262.771739701009,
-          "high_rentals": 477.1859357766497,
+          "low_rentals": 265.32181104929003,
+          "high_rentals": 480.04351075582207,
           "comparable_typical": 501.0,
           "delta_vs_comparable": -131.9868548311149,
           "within_day_lift": 204.34428296331515,
@@ -13075,17 +13027,16 @@
       "delta_vs_comparable": -3954.78914642334,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 6,
+        "risk_score": 5,
         "day_low": 724.7796630859375,
         "day_high": 2762.99267578125,
         "reasons": [
           "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
-          "Strong gusts forecasted (up to 30 km/h, top 5% windiest historical conditions).",
           "Yesterday's observed ridership was 79% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown.",
           "Wide uncertainty range (725 to 2,763 daily rentals) reflects higher hour-to-hour volatility.",
           "Model blind spot: this univariate time-series model does not observe tomorrow's weather forecast or holiday flag."
         ],
-        "summary_sentence": "Lower forecast reliability (725\u20132,763 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Strong gusts forecasted (up to 30 km/h, top 5% windiest historical conditions)."
+        "summary_sentence": "Lower forecast reliability (725\u20132,763 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Yesterday's observed ridership was 79% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown."
       },
       "day_drivers": [
         {
@@ -13445,16 +13396,15 @@
       "delta_vs_comparable": -2497.9003320090833,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 4,
-        "day_low": 1791.8165683421842,
-        "day_high": 5411.8745833586745,
+        "risk_score": 3,
+        "day_low": 1843.280984683484,
+        "day_high": 5428.148495010262,
         "reasons": [
           "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
           "Unusually cold forecast for this time of year (daily average around 7\u00b0C), near the coldest 5% of historical days.",
-          "Yesterday's observed ridership was 68% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown.",
-          "Wide uncertainty range (1,792 to 5,412 daily rentals) reflects higher hour-to-hour volatility."
+          "Yesterday's observed ridership was 68% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown."
         ],
-        "summary_sentence": "Lower forecast reliability (1,792\u20135,412 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Unusually cold forecast for this time of year (daily average around 7\u00b0C), near the coldest 5% of historical days."
+        "summary_sentence": "Lower forecast reliability (1,843\u20135,428 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Unusually cold forecast for this time of year (daily average around 7\u00b0C), near the coldest 5% of historical days."
       },
       "day_drivers": [
         {
@@ -13488,8 +13438,8 @@
           "hr": 17,
           "hour_label": "5:00 PM",
           "expected_rentals": 516.7092297740348,
-          "low_rentals": 405.55768382922423,
-          "high_rentals": 614.3886560334893,
+          "low_rentals": 412.0760308589393,
+          "high_rentals": 615.2088357579676,
           "comparable_typical": 723.0,
           "delta_vs_comparable": -206.29077022596516,
           "within_day_lift": 364.77536352027033,
@@ -13513,8 +13463,8 @@
           "hr": 18,
           "hour_label": "6:00 PM",
           "expected_rentals": 446.6952217070131,
-          "low_rentals": 340.00170501054396,
-          "high_rentals": 547.625717414189,
+          "low_rentals": 341.45867073026636,
+          "high_rentals": 552.1332032284971,
           "comparable_typical": 680.0,
           "delta_vs_comparable": -233.3047782929869,
           "within_day_lift": 361.38637059122317,
@@ -13538,8 +13488,8 @@
           "hr": 8,
           "hour_label": "8:00 AM",
           "expected_rentals": 438.60064830708933,
-          "low_rentals": 332.50630250280517,
-          "high_rentals": 548.3933730970004,
+          "low_rentals": 333.5745277268194,
+          "high_rentals": 540.111042852521,
           "comparable_typical": 617.0,
           "delta_vs_comparable": -178.39935169291067,
           "within_day_lift": 339.1856571938663,
@@ -13575,14 +13525,13 @@
       "delta_vs_comparable": -2428.573112487793,
       "uncertainty": {
         "level": "Low",
-        "risk_score": 6,
+        "risk_score": 5,
         "day_low": 1968.6287841796875,
         "day_high": 5137.0703125,
         "reasons": [
           "Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down.",
           "Unusually cold forecast for this time of year (daily average around 7\u00b0C), near the coldest 5% of historical days.",
           "Yesterday's observed ridership was 68% below typical levels for that weekday, signaling an ongoing disruption or holiday slowdown.",
-          "Wide uncertainty range (1,969 to 5,137 daily rentals) reflects higher hour-to-hour volatility.",
           "Model blind spot: this univariate time-series model does not observe tomorrow's weather forecast or holiday flag."
         ],
         "summary_sentence": "Lower forecast reliability (1,969\u20135,137 expected range): Extended rain or snow is forecasted (3 hours of precipitation; occurred in only 8.6% of historical hours), making rider turnout harder to pin down. Unusually cold forecast for this time of year (daily average around 7\u00b0C), near the coldest 5% of historical days."

@@ -46,6 +46,8 @@ def load_artifacts() -> dict[str, Any]:
     comparison = pd.read_csv(ARTIFACTS_DIR / "model_comparison.csv")
     tuning = pd.read_csv(ARTIFACTS_DIR / "tuning_results.csv")
     weather_ablation = pd.read_csv(ARTIFACTS_DIR / "weather_ablation.csv")
+    regime_comparison = pd.read_csv(ARTIFACTS_DIR / "regime_comparison.csv")
+    oracle_diagnostics = pd.read_csv(ARTIFACTS_DIR / "oracle_diagnostics.csv")
     with open(ARTIFACTS_DIR / "explanations.json") as f:
         explanations = json.load(f)
     with open(ARTIFACTS_DIR / "explanation_validation.json") as f:
@@ -58,6 +60,8 @@ def load_artifacts() -> dict[str, Any]:
         "comparison": comparison,
         "tuning": tuning,
         "weather_ablation": weather_ablation,
+        "regime_comparison": regime_comparison,
+        "oracle_diagnostics": oracle_diagnostics,
         "explanations": explanations,
         "exp_validation": exp_validation,
         "leakage_audit": leakage_audit,
@@ -176,6 +180,8 @@ test_preds: pd.DataFrame = data["test_preds"]
 comparison: pd.DataFrame = data["comparison"]
 tuning: pd.DataFrame = data["tuning"]
 weather_ablation: pd.DataFrame = data["weather_ablation"]
+regime_comparison: pd.DataFrame = data["regime_comparison"]
+oracle_diagnostics: pd.DataFrame = data["oracle_diagnostics"]
 explanations: dict[str, Any] = data["explanations"]
 exp_validation: dict[str, Any] = data["exp_validation"]
 leakage_audit: dict[str, Any] = data["leakage_audit"]
@@ -397,6 +403,36 @@ if tab_daily.open:
                 title=f"Strategy: {rec['strategy']}",
                 icon=":material/local_shipping:",
             )
+            peak_hr_set = {int(p["hr"]) for p in exp["peak_hours"]}
+            dispatch_df = day_pred[["dteday", "hr", "y_pred", "y_low", "y_high"]].copy()
+            dispatch_df["hour_label"] = [format_hour_label(int(h)) for h in dispatch_df["hr"]]
+            dispatch_df["expected_rentals"] = dispatch_df["y_pred"].round(0).astype(int)
+            dispatch_df["range_low"] = dispatch_df["y_low"].round(0).astype(int)
+            dispatch_df["range_high"] = dispatch_df["y_high"].round(0).astype(int)
+            dispatch_df["is_top3_peak"] = dispatch_df["hr"].isin(peak_hr_set)
+            dispatch_df["confidence_level"] = unc["level"]
+            dispatch_df["strategy"] = rec["strategy"]
+            dispatch_csv = dispatch_df[
+                [
+                    "dteday",
+                    "hour_label",
+                    "expected_rentals",
+                    "range_low",
+                    "range_high",
+                    "is_top3_peak",
+                    "confidence_level",
+                    "strategy",
+                ]
+            ].to_csv(index=False)
+            st.download_button(
+                "Download shift dispatch sheet (.csv)",
+                data=dispatch_csv,
+                file_name=f"dispatch_{selected_date_str}_{model_id}.csv",
+                mime="text/csv",
+                icon=":material/download:",
+                key="download_dispatch_btn",
+                width="stretch",
+            )
 
         st.divider()
         st.subheader("Why the model predicts this forecast", anchor=False)
@@ -456,6 +492,64 @@ if tab_daily.open:
                         f"**Peak #{rank} — {p['hour_label']} ({p['expected_rentals']:,.0f} expected rentals)**"
                     )
                     st.write(p["summary_text"])
+
+        diag_exp = st.expander(
+            "Post-day error & failure diagnostic (uses realized day-D weather — review only)",
+            on_change="rerun",
+            key="post_day_diag",
+            icon=":material/troubleshoot:",
+        )
+        if diag_exp.open:
+            with diag_exp:
+                st.caption(
+                    "Post-hoc inspection only (not available at 11:00 PM forecast time): isolates how "
+                    "much LightGBM error came from day-ahead weather surprise versus unmodeled calendar/behavioral shifts."
+                )
+                ora_day = oracle_diagnostics[
+                    oracle_diagnostics["dteday"] == selected_date_str
+                ].sort_values("hr")
+                lg_day = test_preds[
+                    (test_preds["dteday"] == selected_date_str)
+                    & (test_preds["model_id"] == "lightgbm")
+                ].sort_values("hr")
+                lg_fcst_tot = float(lg_day["y_pred"].sum())
+                ora_tot = float(ora_day["y_oracle"].sum())
+                total_miss = lg_fcst_tot - actual_tot
+                weather_surprise = lg_fcst_tot - ora_tot
+                behavioral_residual = ora_tot - actual_tot
+
+                d1, d2, d3 = st.columns(3)
+                d1.metric(
+                    "LightGBM daily miss (Forecast − Actual)",
+                    f"{total_miss:+,.0f} bikes",
+                    border=True,
+                    height="stretch",
+                )
+                d2.metric(
+                    "Weather forecast surprise (Forecast − Oracle)",
+                    f"{weather_surprise:+,.0f} bikes",
+                    border=True,
+                    height="stretch",
+                )
+                d3.metric(
+                    "Behavioral / calendar residual (Oracle − Actual)",
+                    f"{behavioral_residual:+,.0f} bikes",
+                    border=True,
+                    height="stretch",
+                )
+
+                obs_temp_c = float(day_df["temp"].mean()) * TEMP_SCALE_C
+                obs_precip_hrs = int((day_df["weathersit"] >= 3).sum())
+                st.markdown(
+                    f"- **Forecasted vs. realized weather**: avg `{avg_temp_c:.1f}°C` (`{precip_hrs}h` precip) "
+                    f"forecasted vs. `{obs_temp_c:.1f}°C` (`{obs_precip_hrs}h` precip) observed.\n"
+                    f"- **Diagnostic takeaway**: "
+                    + (
+                        "Most of the discrepancy stemmed from day-ahead weather forecast error rather than the demand model."
+                        if abs(weather_surprise) > abs(behavioral_residual)
+                        else "Even with exact realized weather, demand differed due to unscheduled behavioral/holiday-week effects."
+                    )
+                )
 
 if tab_comp.open:
     with tab_comp:
@@ -549,6 +643,45 @@ if tab_comp.open:
                 height=340,
                 key="weather_ablation_chart",
                 alt="Bar chart showing LightGBM MAE across persistence, realistic day-ahead forecast, and oracle weather regimes",
+            )
+
+        st.subheader("Normal vs. unusual days accuracy breakdown", anchor=False)
+        reg_pivot = (
+            regime_comparison.pivot(index="model_name", columns="day_regime", values="mae")
+            .reset_index()
+            .rename(columns={"model_name": "Model"})
+        )
+        reg_col1, reg_col2 = st.columns([1.0, 1.1])
+        with reg_col1:
+            st.dataframe(
+                regime_comparison.rename(
+                    columns={
+                        "model_name": "Model",
+                        "day_regime": "Day regime",
+                        "n_days": "Days",
+                        "mae": "MAE",
+                        "rmse": "RMSE",
+                        "daily_mae": "Daily total MAE",
+                    }
+                )[["Model", "Day regime", "Days", "MAE", "RMSE", "Daily total MAE"]],
+                hide_index=True,
+                alt="Model MAE and RMSE split across normal days versus holidays and rain/snow days",
+            )
+        with reg_col2:
+            reg_spec: dict[str, Any] = {
+                "legend": {"top": 0},
+                "tooltip": {"trigger": "axis"},
+                "grid": {"left": "3%", "right": "3%", "bottom": "12%", "containLabel": True},
+                "dataset": {"source": reg_pivot},
+                "xAxis": {"type": "category", "axisLabel": {"interval": 0, "rotate": 12}},
+                "yAxis": {"type": "value", "name": "Hourly MAE"},
+                "series": [{"type": "bar"}, {"type": "bar"}],
+            }
+            st.echarts_chart(
+                reg_spec,
+                height=320,
+                key="regime_comparison_chart",
+                alt="Grouped bar chart comparing hourly MAE on normal days versus holiday and rain/snow days across all four models",
             )
 
         with st.container(border=True):
