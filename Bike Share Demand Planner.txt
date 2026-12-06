@@ -1,0 +1,65 @@
+﻿Bike-Share Demand Planner with Explainable Forecasts
+Problem Statement
+A city bike-share operator wants to know how many bikes will be rented in each hour of tomorrow. Staff use this forecast to move bikes between stations before demand peaks. Operations staff are not data scientists, and they will only act on a forecast they understand and trust.
+You will build a forecaster, a simple planning tool on top of it, and a plain-language explanation layer that tells the operator why the model predicts what it does.
+Data
+UCI Bike Sharing Dataset: hourly rental counts for 2011-2012 with weather, season, holiday, and working-day columns.
+Split: The last 28 days of the dataset are held out as the test period. Training and tuning use only the data before it.
+Requirements
+1. Model comparison. Compare at least 3 approaches:
+    • A simple baseline (for example, "same hour last week") 
+    • A feature-based model (for example, gradient boosting with calendar, lag, and weather features) 
+    • A pretrained or classical time-series model (for example, Chronos, TimesFM, Prophet, or SARIMA) 
+2. Rolling forecasts. Produce rolling 24-hour-ahead forecasts for every day in the test period.
+3. Legitimate inputs. Weather is not perfectly known a day ahead. Decide which inputs a real operator would have at forecast time, and explain how you avoided using information they would not have.
+4. Tuning. Tune at least 3 settings (for example, history length, lag features, model depth, training window) and show what changed.
+5. Model selection. Select one model for the tool and justify the choice using accuracy, speed, and simplicity.
+6. Explainability for the operator (new). For any day selected in the app, the tool must explain the forecast in natural language that a non-technical operator can understand.
+    • Day-level explanation: why the day's total demand is higher or lower than a typical comparable day. 
+    • Peak-hour explanation: for each of the top 3 peak hours, the main reasons the model expects high demand then. 
+    • Quantified reasons: where possible, state the size of each reason (for example, "about 80 more rentals than a typical Tuesday at this hour"). 
+    • Faithful to the model: explanations must be derived from how the selected model actually behaves. They cannot be generic text or hand-written rules that ignore the model. The explanation must also update when the model selector changes (including for the baseline). 
+    • Plain language and honest uncertainty: no feature names such as hum or lag_168 in the operator-facing text. On unusual days (holidays, extreme weather, or anything the model rarely saw), the explanation must say the forecast is less reliable and why. 
+    • No leakage in explanations: an explanation may only cite information that was available at forecast time. 
+    • Validation of explanations: include a short check that your explanations are trustworthy (for example, show that changing a factor you cited actually moves the forecast the way the text claims). 
+Constraints
+    • Forecasts for the full 28-day test period must run in under 10 minutes on a CPU. 
+    • No future data may be used when predicting a day (check leakage carefully). 
+    • Open-source models and libraries only. 
+Submission
+    • Code and a README with run instructions. 
+    • A simple web app (Streamlit or Gradio) with: 
+        ◦ A date picker for the day to forecast 
+        ◦ A chart of predicted vs. actual rentals for the 24 hours of that day 
+        ◦ A model selector (the best model and the baseline) 
+        ◦ A table of the top 3 peak hours with expected rentals 
+        ◦ A summary of error (MAE and RMSE) for the selected model over the test period 
+        ◦ A natural-language explanation panel covering the day and the top 3 peak hours (requirement 6) 
+        ◦ A short text recommendation for the operator (for example, when to rebalance bikes) 
+        ◦ A model comparison view listing every approach tried, with its error, run time, and the main tuning results 
+    • A short write-up (about one page) of your explanation method, its limitations, and how you validated it. 
+    • A demo video (3 to 5 minutes) showing the app working end to end. See the video requirements below. 
+Demo Video Requirements
+Record your screen with voice-over (a face camera is optional). The video must show the running app, not slides, and should cover the following in any order that suits you:
+    1. Normal day: pick a regular day, show the predicted vs. actual chart, the top 3 peak hours, and read through the explanation panel, saying what each reason means for the operator. 
+    2. Model switch: change the model selector to the baseline and show how the forecast, the error summary, and the explanation change. 
+    3. Unusual day: pick a holiday or bad-weather day, and show how the app signals lower confidence and what the explanation says. 
+    4. Model comparison view: briefly walk through the comparison table and state which model you chose and why. 
+    5. Explanation check: show your validation of the explanations (for example, changing a cited factor and showing the forecast move as the text claims). 
+    6. Leakage statement: in about 30 seconds, say which inputs you treated as available at forecast time and how you handled weather. 
+Format notes:
+    • Length: 3 to 5 minutes. Anything beyond 5 minutes may not be reviewed in full. 
+    • Submit as an MP4 file or an unlisted/private link (for example, Loom or YouTube), with the link included in the README. 
+    • The video must be of the same app and code you submit. The app should be runnable from the README instructions without changes. 
+    • Make sure the text in the app is readable at normal video resolution. 
+Evaluation Criteria
+    • Error (MAE, RMSE) on the last 28 days, compared against the baseline 
+    • No data leakage, and a sensible choice of inputs 
+    • Quality of the model comparison and the reasoning behind the final choice 
+    • Evidence supporting the tuning decisions 
+    • Quality of the explanations: correct, faithful to the model, clear to a non-technical reader, and honest about uncertainty 
+    • Ability to explain failures, for example on a holiday or bad-weather day picked in the app during the live review 
+    • A working, clear app and the ability to explain your own code
+    • Clarity of the demo video: shows the required capabilities working on real app output, and communicates to a non-technical viewer
+      
+
