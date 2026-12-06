@@ -1,0 +1,5 @@
+model_id,model_name,fit_seconds,predict_seconds,total_seconds,mae,rmse,peak_mae,daily_mae,interval_80_coverage_pct
+lightgbm,Tuned LightGBM (Causal Features),5.23,0.03,5.26,33.44,52.95,66.92,574.4,88.5
+chronos_bolt,Chronos-Bolt (Pretrained Foundation TS),0.05,0.39,0.44,36.46,58.11,64.6,695.2,79.4
+prophet,Prophet (Classical Time Series),1.83,0.15,1.99,58.03,94.88,118.44,900.1,80.0
+baseline,Same Hour Last Week (Baseline),0.0,0.0,0.01,62.88,110.18,116.94,1330.2,79.1

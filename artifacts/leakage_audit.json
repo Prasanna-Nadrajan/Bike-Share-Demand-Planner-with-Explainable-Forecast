@@ -1,0 +1,21 @@
+{
+  "target_leakage_free": true,
+  "persistence_future_invariant": true,
+  "forecast_atemp_and_future_invariant": true,
+  "conformal_margin_rentals": 0.32,
+  "best_lgbm_params": {
+    "feature_cols": "39 features",
+    "history_days": null,
+    "recency_half_life_days": 180.0,
+    "target_transform": "poisson",
+    "objective": "poisson",
+    "n_estimators": 500,
+    "learning_rate": 0.04,
+    "num_leaves": 31,
+    "max_depth": 7,
+    "min_child_samples": 20
+  },
+  "best_prophet_changepoint_prior": 0.01,
+  "best_chronos_context_length": 512,
+  "total_pipeline_seconds": 87.39
+}

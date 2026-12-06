@@ -1,0 +1,4 @@
+weather_regime,mae,rmse,peak_mae,daily_mae,interval_80_coverage_pct
+persistence,42.2,67.87,93.75,800.1,87.3
+forecast,33.44,52.95,66.92,574.4,88.5
+oracle,30.75,49.0,62.87,521.4,87.9
