@@ -1,5 +1,7 @@
 # Plain-English A–Z Project Guide (For Operations & Business Stakeholders)
 
+> **Try the Live Interactive Dashboard:** [https://bike-share-demand-dashboard.streamlit.app/](https://bike-share-demand-dashboard.streamlit.app/) — test any date in December 2012, switch models, and verify explanations live without installing anything.
+
 ## 1. What Problem Does This Solve?
 Every night, city bike-share dispatchers decide how many bikes to place at residential neighborhoods, transit hubs, offices, and parks before morning riders wake up. If trucks guess wrong, commuters find empty docks at 8:00 AM or full docks with nowhere to park at 5:00 PM.
 

@@ -1,11 +1,11 @@
 # Demo Video Recording Script (Timed: ~4 Minutes 30 Seconds)
 
-**Format rules**: Keep total recording strictly **between 3:00 and 5:00 minutes** (aim for **4:25**). Record the running Streamlit app (`uv run streamlit run app.py`) with voice-over—no slides. Read [dashboard_and_code_walkthrough.md](dashboard_and_code_walkthrough.md) beforehand for deeper Q&A context.
+**Format rules**: Keep total recording strictly **between 3:00 and 5:00 minutes** (aim for **4:25**). Record the running Streamlit app (locally via `uv run streamlit run app.py` or on the live deployment at [https://bike-share-demand-dashboard.streamlit.app/](https://bike-share-demand-dashboard.streamlit.app/)) with voice-over—no slides. Read [dashboard_and_code_walkthrough.md](dashboard_and_code_walkthrough.md) beforehand for deeper Q&A context.
 
 ---
 
 ## Pre-Recording Setup
-1. Launch app: `uv run streamlit run app.py`
+1. Launch app locally (`uv run streamlit run app.py`) or open [https://bike-share-demand-dashboard.streamlit.app/](https://bike-share-demand-dashboard.streamlit.app/).
 2. Maximize browser window at 1080p so sidebar controls, ECharts charts, and tables read cleanly.
 3. Begin on **Tab 1 (`Daily forecast & explanations`)** with **`Tuned LightGBM (Recommended)`** selected.
 

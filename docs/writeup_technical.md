@@ -1,5 +1,7 @@
 # Technical A–Z Overview & Explanation Methodology
 
+> **Live Interactive Dashboard:** [https://bike-share-demand-dashboard.streamlit.app/](https://bike-share-demand-dashboard.streamlit.app/)
+
 ## 1. Problem, Data Engineering & Leakage Guardrails
 We solve rolling 24-hour-ahead hourly bike-rental forecasting on the UCI Bike Sharing dataset (`2011-01-01`–`2012-12-31`), holding out the final 28 days (`2012-12-04`–`2012-12-31`, 670 observed rows) strictly for evaluation. All modeling, tuning, and calibration use only data prior to `2012-12-04`.
 

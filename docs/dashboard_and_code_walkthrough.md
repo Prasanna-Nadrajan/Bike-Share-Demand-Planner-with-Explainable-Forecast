@@ -1,5 +1,7 @@
 # Comprehensive Dashboard & Code Walkthrough (A–Z Reference)
 
+> **Live Interactive Dashboard:** [https://bike-share-demand-dashboard.streamlit.app/](https://bike-share-demand-dashboard.streamlit.app/)
+
 Use this guide during live code reviews and walkthrough Q&A to explain every feature in the Streamlit dashboard and every decision in the underlying pipeline.
 
 ---
@@ -75,6 +77,9 @@ Use this guide during live code reviews and walkthrough Q&A to explain every fea
    - Re-runs `lgbm_bundle.joblib` in real time, updating Original vs. Counterfactual total metrics, perturbed confidence level, and the overlaid 24-hour comparison chart.
 2. **28-Day Automated Faithfulness & Leakage Audit**
    - Displays batch audit metrics (`0.0001` max additivity error, `0` jargon leaks, `100.0%` counterfactual concordance, `PASSED` zero-leakage check) alongside the full 28-day per-day counterfactual verification table.
+
+### Footer Navigation & Embedded Documentation
+- Quick navigation links (`Daily forecast`, `Model comparison`, `Explanation & leakage audit`) switch tabs programmatically, while `Technical write-up`, `Operations guide`, and `Walkthrough & Q&A` open full-page documentation modals directly inside the live dashboard alongside author attribution (`© Prasanna Nadrajan R · 2026`).
 
 ---
 

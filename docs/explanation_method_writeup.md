@@ -1,5 +1,7 @@
 # Explanation Method Write-Up (~1 Page)
 
+> **Live Interactive Dashboard:** [https://bike-share-demand-dashboard.streamlit.app/](https://bike-share-demand-dashboard.streamlit.app/)
+
 ## 1. Goal & Core Principle
 City bike-share operations teams make staffing and truck-rebalancing decisions before dawn based on tomorrow's predicted hourly demand. Generic feature-importance plots or ungrounded LLM summaries fail operator trust because they either expose internal variable names (such as `lag_168` or `hum`) or drift away from how the forecasting model actually behaves.
 

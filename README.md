@@ -1,5 +1,7 @@
 # Bike-Share Demand Planner with Explainable Forecasts
 
+**Live Interactive Dashboard:** [https://bike-share-demand-dashboard.streamlit.app/](https://bike-share-demand-dashboard.streamlit.app/)
+
 An end-to-end, leakage-free rolling 24-hour-ahead demand forecasting and operator decision-support tool built on the UCI Bike Sharing dataset (`2011-01-01` to `2012-12-31`).
 
 ---
@@ -79,7 +81,7 @@ pip install -r requirements.txt
 ```
 
 ### 2. Launch the Operator Web App
-Precomputed artifacts are included in `artifacts/`, so the app launches immediately:
+Try the live deployed app directly at **[https://bike-share-demand-dashboard.streamlit.app/](https://bike-share-demand-dashboard.streamlit.app/)**, or launch locally (precomputed artifacts are included in `artifacts/`, so it starts immediately):
 ```bash
 uv run streamlit run app.py
 ```
