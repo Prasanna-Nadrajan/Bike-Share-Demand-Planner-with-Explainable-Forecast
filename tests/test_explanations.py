@@ -41,16 +41,16 @@ def test_model_switching_changes_explanations_and_forecasts() -> None:
 
 
 def test_unusual_days_signal_lower_reliability() -> None:
-    """Christmas Day (holiday) and Boxing Day storm must be flagged with lower reliability."""
+    """Routine normal days must signal High confidence while holidays/storms signal Low."""
     with open(ARTIFACTS_DIR / "explanations.json") as f:
         explanations = json.load(f)
 
+    assert explanations["2012-12-12"]["lightgbm"]["uncertainty"]["level"] == "High"
     for unusual_day in ("2012-12-25", "2012-12-26"):
         unc = explanations[unusual_day]["lightgbm"]["uncertainty"]
-        assert unc["level"] in {
-            "Low",
-            "Moderate",
-        }, f"Expected lowered reliability on {unusual_day}, got {unc['level']}"
+        assert (
+            unc["level"] == "Low"
+        ), f"Expected Low reliability on {unusual_day}, got {unc['level']}"
         assert len(unc["reasons"]) >= 1
 
 

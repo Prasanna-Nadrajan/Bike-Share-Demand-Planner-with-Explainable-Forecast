@@ -21,6 +21,13 @@ def test_weather_ablation_and_leakage_audit_saved() -> None:
     weather = pd.read_csv(ARTIFACTS_DIR / "weather_ablation.csv")
     assert set(weather["weather_regime"]) == {"persistence", "forecast", "oracle"}
 
+    regime_df = pd.read_csv(ARTIFACTS_DIR / "regime_comparison.csv")
+    assert set(regime_df["day_regime"]) == {"Normal Days", "Unusual Days (Holidays / Rain)"}
+    assert len(regime_df) == 8
+
+    oracle_diag = pd.read_csv(ARTIFACTS_DIR / "oracle_diagnostics.csv")
+    assert len(oracle_diag) == 28 * 24
+
     with open(ARTIFACTS_DIR / "leakage_audit.json") as f:
         audit = json.load(f)
     assert audit["target_leakage_free"] is True
