@@ -33,3 +33,7 @@ artifacts/*.tmp
 # Streamlit agent skills (environment-specific symlinks)
 .agents/skills/developing-with-streamlit
 .claude/skills/developing-with-streamlit
+
+# Local write-ups, walkthrough docs, and scripts (keep local only, not in repo)
+docs/
+walkthrough_story_script.md

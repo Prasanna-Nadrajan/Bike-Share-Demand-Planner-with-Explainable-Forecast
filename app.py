@@ -1859,21 +1859,21 @@ with st.container(border=True):
             on_click=_switch_tab,
             args=(":material/edit_note: Custom predict & batch Excel",),
         )
-        if st.button(
+        if (DOCS_DIR / "writeup_technical.md").exists() and st.button(
             "Technical write-up",
             key="footer_doc_tech",
             type="tertiary",
             icon=":material/description:",
         ):
             open_doc_dialog("Technical A–Z Overview", "writeup_technical.md")
-        if st.button(
+        if (DOCS_DIR / "writeup_non_technical.md").exists() and st.button(
             "Operations guide",
             key="footer_doc_nontech",
             type="tertiary",
             icon=":material/menu_book:",
         ):
             open_doc_dialog("Plain-English Operations Guide", "writeup_non_technical.md")
-        if st.button(
+        if (DOCS_DIR / "dashboard_and_code_walkthrough.md").exists() and st.button(
             "Walkthrough & Q&A",
             key="footer_doc_walk",
             type="tertiary",

@@ -37,12 +37,6 @@ Total end-to-end CPU pipeline time (leakage audit + multi-fold CV tuning + confo
 ```text
 ├── archive/                       # UCI Bike Sharing raw CSVs (hour.csv, day.csv, Readme.txt)
 ├── artifacts/                     # Precomputed predictions, metrics, tuning logs, SHAP bundle
-├── docs/
-│   ├── writeup_technical.md             # ~1-page A-Z summary for technical/ML reviewers
-│   ├── writeup_non_technical.md         # ~1-page A-Z summary for operations/business stakeholders
-│   ├── dashboard_and_code_walkthrough.md # Feature-by-feature Streamlit & code Q&A guide
-│   ├── explanation_method_writeup.md    # Focused explanation method reference
-│   └── demo_video_script.md             # Timed ~4:30 demo recording script (all 6 segments)
 ├── src/
 │   ├── config.py                  # Paths, splits, physical scaling, plain-language maps
 │   ├── data_loader.py             # Continuous 1h grid loader & day.csv sum validation
@@ -103,9 +97,5 @@ uv run pre-commit run --all-files
 
 ---
 
-## Documentation & Demo Video
-- **Technical A–Z Write-Up**: [docs/writeup_technical.md](docs/writeup_technical.md)
-- **Non-Technical A–Z Write-Up**: [docs/writeup_non_technical.md](docs/writeup_non_technical.md)
-- **Full Dashboard & Code Walkthrough**: [docs/dashboard_and_code_walkthrough.md](docs/dashboard_and_code_walkthrough.md)
-- **Demo Video Recording Script**: [docs/demo_video_script.md](docs/demo_video_script.md)
+## Demo Video
 - **Demo Video Link**: `[Add Unlisted Loom / YouTube Link or MP4 Filename Here Before Submission]`
