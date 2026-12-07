@@ -15,7 +15,7 @@ An end-to-end, leakage-free rolling 24-hour-ahead demand forecasting and operato
   4. **Same Hour Last Week (`SeasonalNaive168`)** — simple baseline (`62.88 MAE`, `110.18 RMSE`, `0.01s`).
 - **Realistic Day-Ahead Weather & Leakage Guardrails**: Reindexes omitted zero-rental hours onto a continuous 17,544-hour grid, enforces lags $\ge 24\text{h}$, drops realized `atemp` and target splits (`casual`/`registered`), simulates 3-hour-smoothed imperfect day-ahead weather forecasts, and benchmarks against strictly historical `persistence` (`42.20 MAE`) and `oracle` (`30.75 MAE`) weather regimes.
 - **Model-Faithful Plain-Language Explanations**: Comparable-day interventional TreeSHAP with exact Aumann–Shapley rental decomposition (`0.0001` max rental additivity error, `0` raw jargon leaks, `100.0%` 28-day counterfactual concordance), dynamic updates on model switch, and calibrated `High` / `Moderate` / `Low` reliability flags.
-- **Operational Differentiators**: Normal vs. Unusual Days accuracy breakdown, post-day *Weather Surprise vs. Behavioral Residual* failure diagnostic, one-click shift dispatch CSV export, and live interactive counterfactual testing.
+- **Operational Differentiators**: Normal vs. Unusual Days accuracy breakdown, post-day *Weather Surprise vs. Behavioral Residual* failure diagnostic, one-click shift dispatch CSV export, live interactive counterfactual testing, and interactive **Manual Feature Inference + Batch Excel (`.xlsx`) Prediction Export**.
 
 ---
 
@@ -55,8 +55,9 @@ Total end-to-end CPU pipeline time (leakage audit + multi-fold CV tuning + confo
 │   ├── explainability.py          # Model-faithful NLG + batch counterfactual verification
 │   ├── uncertainty.py             # Conformal spread scaling & OOD/holiday rarity detector
 │   ├── recommendations.py         # Shift-ready fleet rebalancing guidance
+│   ├── custom_predict.py          # Manual feature inference & Excel (.xlsx) batch export
 │   └── run_pipeline.py            # Full reproducible CLI runner
-├── tests/                         # Pytest suite (leakage, explainability, pipeline, AppTest)
+├── tests/                         # Pytest suite (leakage, explainability, custom Excel, AppTest)
 ├── app.py                         # Streamlit + Apache ECharts operator planning dashboard
 ├── pyproject.toml                 # Dependencies & Ruff/Pytest settings
 ├── requirements.txt               # Pip-compatible dependency list

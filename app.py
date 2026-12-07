@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+from pathlib import Path
 from typing import Any
 
 import joblib
@@ -21,6 +22,14 @@ from src.config import (
     WEEKDAY_NAMES,
     WINDSPEED_SCALE_KMH,
     format_hour_label,
+)
+from src.custom_predict import (
+    build_sample_excel_workbooks,
+    default_feature_context,
+    inspect_excel_sheets,
+    predict_and_explain_single_row,
+    prepare_model_feature_frame,
+    run_batch_excel_prediction,
 )
 from src.explainability import explain_lgbm_day
 
@@ -73,6 +82,12 @@ def load_artifacts() -> dict[str, Any]:
 def load_lgbm_bundle() -> dict[str, Any]:
     """Load fitted LightGBM bundle for live counterfactual verification."""
     return joblib.load(ARTIFACTS_DIR / "lgbm_bundle.joblib")
+
+
+@st.cache_data(ttl="1h", max_entries=2)
+def get_sample_excel_bytes(_train_stats: dict[str, Any]) -> tuple[bytes, bytes]:
+    """Generate cached downloadable simple and 39-feature test Excel sample workbooks."""
+    return build_sample_excel_workbooks(_train_stats)
 
 
 def build_hourly_chart_spec(
@@ -200,6 +215,223 @@ def _switch_tab(tab_label: str) -> None:
     st.session_state["main_tabs"] = tab_label
 
 
+def _init_manual_form_defaults() -> None:
+    """Seed manual feature form widget keys cleanly before instantiation."""
+    defaults: dict[str, Any] = {
+        "mp_unit_mode": "Physical (°C, %, km/h)",
+        "mp_date": dt.date(2012, 12, 12),
+        "mp_hr": 8,
+        "mp_holiday": 0,
+        "mp_workingday_mode": "auto",
+        "mp_weathersit": 2,
+        "mp_temp": 12.4,
+        "mp_hum": 74.0,
+        "mp_wind": 18.0,
+        "mp_lag_mode": "Auto-fill secondary lags from anchors",
+        "mp_lag_24": 724.0,
+        "mp_lag_168": 759.0,
+        "mp_prev_day_total": 5501.0,
+        "mp_lag_48": 584.0,
+        "mp_lag_72": 69.0,
+        "mp_lag_336": 692.0,
+        "mp_last_obs_23h": 64.0,
+        "mp_prev_day_peak": 724.0,
+        "mp_prev_day_evening_mean": 358.3,
+        "mp_same_hr_mean_7d": 478.1,
+        "mp_same_hr_mean_28d": 456.3,
+        "mp_same_hr_same_worktype_4w": 602.0,
+        "mp_rolling_7d_overall_mean": 211.9,
+        "mp_rolling_28d_overall_mean": 205.1,
+        "mp_trend_ratio_7d_28d": 1.033,
+        "mp_prev_day_casual_share": 0.051,
+        "mp_yday_mean_temp": 0.353,
+        "mp_yday_precip_hours": 3.0,
+        "mp_fcst_temp_delta_vs_yday": -0.037,
+        "mp_is_day_before_holiday": 0,
+        "mp_is_day_after_holiday": 0,
+        "mp_yr_override": -1,
+        "mp_day_index_override": -1,
+        "mp_use_custom_feels_like": False,
+        "mp_fcst_feels_like": 0.168,
+    }
+    for k, v in defaults.items():
+        st.session_state.setdefault(k, v)
+
+
+def _convert_manual_weather_units() -> None:
+    """Convert live weather values smoothly when switching Physical vs Normalized unit mode."""
+    mode = st.session_state.get("mp_unit_mode")
+    if mode is None:
+        mode = "Physical (°C, %, km/h)"
+        st.session_state["mp_unit_mode"] = mode
+    t_val = float(st.session_state.get("mp_temp", 12.4))
+    h_val = float(st.session_state.get("mp_hum", 74.0))
+    w_val = float(st.session_state.get("mp_wind", 18.0))
+    if str(mode).startswith("Normalized"):
+        if t_val > 1.25:
+            t_val = round(min(1.0, max(0.0, t_val / TEMP_SCALE_C)), 3)
+        if h_val > 1.25:
+            h_val = round(min(1.0, max(0.0, h_val / HUM_SCALE_PCT)), 3)
+        if w_val > 1.25:
+            w_val = round(min(1.0, max(0.0, w_val / WINDSPEED_SCALE_KMH)), 3)
+        st.session_state["mp_temp"] = min(1.0, max(0.0, t_val))
+        st.session_state["mp_hum"] = min(1.0, max(0.0, h_val))
+        st.session_state["mp_wind"] = min(1.0, max(0.0, w_val))
+    else:
+        if t_val <= 1.25:
+            t_val = round(t_val * TEMP_SCALE_C, 1)
+        if h_val <= 1.25:
+            h_val = round(h_val * HUM_SCALE_PCT, 1)
+        if w_val <= 1.25:
+            w_val = round(w_val * WINDSPEED_SCALE_KMH, 1)
+        st.session_state["mp_temp"] = min(41.0, max(0.0, t_val))
+        st.session_state["mp_hum"] = min(100.0, max(0.0, h_val))
+        st.session_state["mp_wind"] = min(67.0, max(0.0, w_val))
+
+
+def _load_manual_scenario(
+    scenario: str,
+    train_stats: dict[str, Any],
+    test_features_df: pd.DataFrame,
+) -> None:
+    """Populate manual prediction form with a clean preset scenario."""
+    st.session_state.pop("manual_last_result", None)
+    use_norm = str(st.session_state.get("mp_unit_mode") or "").startswith("Normalized")
+    if scenario == "exact_dec12":
+        row = test_features_df[
+            (test_features_df["dteday"] == "2012-12-12") & (test_features_df["hr"] == 8)
+        ].iloc[0]
+        st.session_state["mp_date"] = dt.date(2012, 12, 12)
+        st.session_state["mp_hr"] = 8
+        st.session_state["mp_holiday"] = int(row["holiday"])
+        st.session_state["mp_workingday_mode"] = str(int(row["workingday"]))
+        st.session_state["mp_weathersit"] = int(row["fcst_weathersit"])
+        st.session_state["mp_temp"] = (
+            round(float(row["fcst_temp"]), 4)
+            if use_norm
+            else round(float(row["fcst_temp"]) * TEMP_SCALE_C, 1)
+        )
+        st.session_state["mp_hum"] = (
+            round(float(row["fcst_hum"]), 4)
+            if use_norm
+            else round(float(row["fcst_hum"]) * HUM_SCALE_PCT, 1)
+        )
+        st.session_state["mp_wind"] = (
+            round(float(row["fcst_windspeed"]), 4)
+            if use_norm
+            else round(float(row["fcst_windspeed"]) * WINDSPEED_SCALE_KMH, 1)
+        )
+        st.session_state["mp_lag_mode"] = "Use all 39 explicit overrides below"
+        for field in (
+            "lag_24",
+            "lag_168",
+            "prev_day_total",
+            "lag_48",
+            "lag_72",
+            "lag_336",
+            "last_obs_23h",
+            "prev_day_peak",
+            "prev_day_evening_mean",
+            "same_hr_mean_7d",
+            "same_hr_mean_28d",
+            "same_hr_same_worktype_4w",
+            "rolling_7d_overall_mean",
+            "rolling_28d_overall_mean",
+            "trend_ratio_7d_28d",
+            "prev_day_casual_share",
+            "yday_mean_temp",
+            "yday_precip_hours",
+            "fcst_temp_delta_vs_yday",
+            "fcst_feels_like",
+        ):
+            st.session_state[f"mp_{field}"] = round(float(row[field]), 4)
+        st.session_state["mp_is_day_before_holiday"] = int(row["is_day_before_holiday"])
+        st.session_state["mp_is_day_after_holiday"] = int(row["is_day_after_holiday"])
+        st.session_state["mp_yr_override"] = int(row["yr"])
+        st.session_state["mp_day_index_override"] = int(row["day_index"])
+        st.session_state["mp_use_custom_feels_like"] = True
+        return
+
+    if scenario == "rainy_evening":
+        target_d, hr_v, hol_v, ws_v, tc, hp, wk = (
+            dt.date(2012, 12, 9),
+            17,
+            0,
+            3,
+            8.0,
+            88.0,
+            24.0,
+        )
+    elif scenario == "holiday_noon":
+        target_d, hr_v, hol_v, ws_v, tc, hp, wk = (
+            dt.date(2012, 12, 25),
+            13,
+            1,
+            2,
+            7.0,
+            72.0,
+            14.0,
+        )
+    else:
+        target_d, hr_v, hol_v, ws_v, tc, hp, wk = (
+            dt.date(2012, 12, 14),
+            17,
+            0,
+            1,
+            16.0,
+            58.0,
+            11.0,
+        )
+
+    ctx = default_feature_context(
+        train_stats,
+        dteday=target_d,
+        hr=hr_v,
+        holiday=hol_v,
+        fcst_temp_c=tc,
+        fcst_hum_pct=hp,
+        fcst_wind_kmh=wk,
+        fcst_weathersit=ws_v,
+    )
+    st.session_state["mp_date"] = target_d
+    st.session_state["mp_hr"] = hr_v
+    st.session_state["mp_holiday"] = hol_v
+    st.session_state["mp_workingday_mode"] = "auto"
+    st.session_state["mp_weathersit"] = ws_v
+    st.session_state["mp_temp"] = round(tc / TEMP_SCALE_C, 3) if use_norm else tc
+    st.session_state["mp_hum"] = round(hp / HUM_SCALE_PCT, 3) if use_norm else hp
+    st.session_state["mp_wind"] = round(wk / WINDSPEED_SCALE_KMH, 3) if use_norm else wk
+    st.session_state["mp_lag_mode"] = "Auto-fill secondary lags from anchors"
+    st.session_state["mp_use_custom_feels_like"] = False
+    st.session_state["mp_yr_override"] = -1
+    st.session_state["mp_day_index_override"] = -1
+    for field in (
+        "lag_24",
+        "lag_168",
+        "prev_day_total",
+        "lag_48",
+        "lag_72",
+        "lag_336",
+        "last_obs_23h",
+        "prev_day_peak",
+        "prev_day_evening_mean",
+        "same_hr_mean_7d",
+        "same_hr_mean_28d",
+        "same_hr_same_worktype_4w",
+        "rolling_7d_overall_mean",
+        "rolling_28d_overall_mean",
+        "trend_ratio_7d_28d",
+        "prev_day_casual_share",
+        "yday_mean_temp",
+        "yday_precip_hours",
+        "fcst_temp_delta_vs_yday",
+        "fcst_feels_like",
+    ):
+        st.session_state[f"mp_{field}"] = round(float(ctx[field]), 4)
+    st.session_state["mp_is_day_before_holiday"] = 0
+    st.session_state["mp_is_day_after_holiday"] = 0
+
+
 @st.dialog("Project documentation", width="large", icon=":material/menu_book:")
 def open_doc_dialog(title: str, filename: str) -> None:
     """Display project write-up or walkthrough inside a clean native modal."""
@@ -302,11 +534,12 @@ st.caption(
     "model-faithful explanations and operational rebalancing guidance."
 )
 
-tab_daily, tab_comp, tab_audit = st.tabs(
+tab_daily, tab_comp, tab_audit, tab_custom = st.tabs(
     [
         ":material/calendar_month: Daily forecast & explanations",
         ":material/analytics: Model comparison & tuning",
         ":material/verified: Explanation check & leakage audit",
+        ":material/edit_note: Custom predict & batch Excel",
     ],
     on_change="rerun",
     key="main_tabs",
@@ -884,6 +1117,707 @@ if tab_audit.open:
             alt="Per-day 28-day counterfactual perturbation validation results showing cited driver size versus actual model shift",
         )
 
+if tab_custom.open:
+    with tab_custom:
+        bundle = load_lgbm_bundle()
+        train_stats = bundle["train_stats"]
+        _init_manual_form_defaults()
+
+        st.subheader("Manual feature input & single-hour prediction", anchor=False)
+        st.caption(
+            "Enter custom forecast-time features below to get an immediate hourly prediction, "
+            "80% uncertainty range, and TreeSHAP driver breakdown from Tuned LightGBM."
+        )
+
+        preset_col, unit_col = st.columns([1.45, 1.0], vertical_alignment="bottom")
+        with preset_col:
+            st.markdown("**Quick sample inputs**")
+            with st.container(horizontal=True):
+                st.button(
+                    "Morning commute (exact 39 features)",
+                    key="mp_preset_dec12",
+                    icon=":material/directions_bike:",
+                    on_click=_load_manual_scenario,
+                    args=("exact_dec12", train_stats, test_features),
+                )
+                st.button(
+                    "Mild afternoon rush",
+                    key="mp_preset_clear",
+                    icon=":material/wb_sunny:",
+                    on_click=_load_manual_scenario,
+                    args=("clear_pm", train_stats, test_features),
+                )
+                st.button(
+                    "Rainy commute",
+                    key="mp_preset_rain",
+                    icon=":material/rainy:",
+                    on_click=_load_manual_scenario,
+                    args=("rainy_evening", train_stats, test_features),
+                )
+                st.button(
+                    "Public holiday",
+                    key="mp_preset_hol",
+                    icon=":material/celebration:",
+                    on_click=_load_manual_scenario,
+                    args=("holiday_noon", train_stats, test_features),
+                )
+        with unit_col:
+            unit_mode_label = st.segmented_control(
+                "Weather input units",
+                options=["Physical (°C, %, km/h)", "Normalized UCI [0–1]"],
+                key="mp_unit_mode",
+                on_change=_convert_manual_weather_units,
+            )
+
+        is_norm_ui = str(unit_mode_label).startswith("Normalized")
+
+        with st.form("manual_prediction_form"):
+            st.markdown("**1. Calendar & schedule**")
+            c1, c2, c3, c4 = st.columns(4)
+            mp_date = c1.date_input(
+                "Target forecast date",
+                min_value=dt.date(2011, 1, 1),
+                max_value=dt.date(2030, 12, 31),
+                key="mp_date",
+            )
+            mp_hr = c2.number_input(
+                "Hour of day (0–23)",
+                min_value=0,
+                max_value=23,
+                step=1,
+                key="mp_hr",
+            )
+            mp_holiday = c3.selectbox(
+                "Public holiday flag",
+                options=[0, 1],
+                format_func=lambda v: "1 — Official holiday" if v == 1 else "0 — Regular day",
+                key="mp_holiday",
+            )
+            mp_work_mode = c4.selectbox(
+                "Workday schedule",
+                options=["auto", "1", "0"],
+                format_func=lambda v: (
+                    "Auto from date & holiday"
+                    if v == "auto"
+                    else ("1 — Regular workday" if v == "1" else "0 — Weekend / non-workday")
+                ),
+                key="mp_workingday_mode",
+            )
+
+            st.markdown("**2. Forecasted weather conditions**")
+            w1, w2, w3, w4 = st.columns(4)
+            mp_ws = w1.selectbox(
+                "Sky condition tier (1–4)",
+                options=[1, 2, 3, 4],
+                format_func=lambda v: f"{v} — {WEATHER_LABELS[v]}",
+                key="mp_weathersit",
+            )
+            mp_temp = w2.number_input(
+                "Forecast temperature [0–1]" if is_norm_ui else "Forecast temperature (°C)",
+                min_value=0.0,
+                max_value=1.0 if is_norm_ui else 41.0,
+                step=0.02 if is_norm_ui else 0.5,
+                format="%.4f" if is_norm_ui else "%.1f",
+                key="mp_temp",
+            )
+            mp_hum = w3.number_input(
+                "Forecast humidity [0–1]" if is_norm_ui else "Forecast humidity (%)",
+                min_value=0.0,
+                max_value=1.0 if is_norm_ui else 100.0,
+                step=0.02 if is_norm_ui else 1.0,
+                format="%.4f" if is_norm_ui else "%.1f",
+                key="mp_hum",
+            )
+            mp_wind = w4.number_input(
+                "Forecast wind [0–1]" if is_norm_ui else "Forecast wind speed (km/h)",
+                min_value=0.0,
+                max_value=1.0 if is_norm_ui else 67.0,
+                step=0.02 if is_norm_ui else 1.0,
+                format="%.4f" if is_norm_ui else "%.1f",
+                key="mp_wind",
+            )
+
+            st.markdown("**3. Prior ridership momentum (D-1 & prior week)**")
+            l1, l2, l3, l4 = st.columns(4)
+            mp_lag_mode = l1.selectbox(
+                "Secondary lag handling",
+                options=[
+                    "Auto-fill secondary lags from anchors",
+                    "Use all 39 explicit overrides below",
+                ],
+                key="mp_lag_mode",
+            )
+            mp_lag_24 = l2.number_input(
+                "Yesterday same-hour rentals (24h lag)",
+                min_value=0.0,
+                max_value=2000.0,
+                step=10.0,
+                key="mp_lag_24",
+            )
+            mp_lag_168 = l3.number_input(
+                "Last week same-hour rentals (168h lag)",
+                min_value=0.0,
+                max_value=2000.0,
+                step=10.0,
+                key="mp_lag_168",
+            )
+            mp_prev_day_total = l4.number_input(
+                "Yesterday total rentals",
+                min_value=0.0,
+                max_value=15000.0,
+                step=100.0,
+                key="mp_prev_day_total",
+            )
+
+            with st.expander(
+                "Advanced overrides: remaining model features (all 39 causal features)"
+            ):
+                st.caption(
+                    "Switch 'Secondary lag handling' above to 'Use all 39 explicit overrides below' "
+                    "whenever editing these granular rolling averages, origin states, or trend fields."
+                )
+                a_r1 = st.columns(4)
+                mp_lag_48 = a_r1[0].number_input(
+                    "48h prior same-hour lag",
+                    min_value=0.0,
+                    max_value=2000.0,
+                    step=5.0,
+                    key="mp_lag_48",
+                )
+                mp_lag_72 = a_r1[1].number_input(
+                    "72h prior same-hour lag",
+                    min_value=0.0,
+                    max_value=2000.0,
+                    step=5.0,
+                    key="mp_lag_72",
+                )
+                mp_lag_336 = a_r1[2].number_input(
+                    "14-day (336h) same-hour lag",
+                    min_value=0.0,
+                    max_value=2000.0,
+                    step=5.0,
+                    key="mp_lag_336",
+                )
+                mp_last_obs_23h = a_r1[3].number_input(
+                    "Yesterday 11:00 PM origin count",
+                    min_value=0.0,
+                    max_value=1000.0,
+                    step=5.0,
+                    key="mp_last_obs_23h",
+                )
+
+                a_r2 = st.columns(4)
+                mp_prev_day_peak = a_r2[0].number_input(
+                    "Yesterday peak hourly count",
+                    min_value=0.0,
+                    max_value=2000.0,
+                    step=10.0,
+                    key="mp_prev_day_peak",
+                )
+                mp_prev_day_evening_mean = a_r2[1].number_input(
+                    "Yesterday 5–10 PM mean",
+                    min_value=0.0,
+                    max_value=1500.0,
+                    step=5.0,
+                    key="mp_prev_day_evening_mean",
+                )
+                mp_same_hr_mean_7d = a_r2[2].number_input(
+                    "7-day same-hour mean",
+                    min_value=0.0,
+                    max_value=1500.0,
+                    step=5.0,
+                    key="mp_same_hr_mean_7d",
+                )
+                mp_same_hr_mean_28d = a_r2[3].number_input(
+                    "28-day same-hour mean",
+                    min_value=0.0,
+                    max_value=1500.0,
+                    step=5.0,
+                    key="mp_same_hr_mean_28d",
+                )
+
+                a_r3 = st.columns(4)
+                mp_same_hr_same_worktype_4w = a_r3[0].number_input(
+                    "4-week same-worktype same-hour mean",
+                    min_value=0.0,
+                    max_value=1500.0,
+                    step=5.0,
+                    key="mp_same_hr_same_worktype_4w",
+                )
+                mp_rolling_7d_overall_mean = a_r3[1].number_input(
+                    "7-day overall hourly mean",
+                    min_value=0.0,
+                    max_value=1000.0,
+                    step=5.0,
+                    key="mp_rolling_7d_overall_mean",
+                )
+                mp_rolling_28d_overall_mean = a_r3[2].number_input(
+                    "28-day overall hourly mean",
+                    min_value=0.0,
+                    max_value=1000.0,
+                    step=5.0,
+                    key="mp_rolling_28d_overall_mean",
+                )
+                mp_trend_ratio_7d_28d = a_r3[3].number_input(
+                    "7d / 28d ridership trend ratio",
+                    min_value=0.1,
+                    max_value=3.0,
+                    step=0.02,
+                    format="%.4f",
+                    key="mp_trend_ratio_7d_28d",
+                )
+
+                a_r4 = st.columns(4)
+                mp_prev_day_casual_share = a_r4[0].number_input(
+                    "Yesterday casual rider share [0–1]",
+                    min_value=0.0,
+                    max_value=1.0,
+                    step=0.01,
+                    format="%.4f",
+                    key="mp_prev_day_casual_share",
+                )
+                mp_yday_mean_temp = a_r4[1].number_input(
+                    "Yesterday mean normalized temp",
+                    min_value=0.0,
+                    max_value=1.0,
+                    step=0.01,
+                    format="%.4f",
+                    key="mp_yday_mean_temp",
+                )
+                mp_yday_precip_hours = a_r4[2].number_input(
+                    "Yesterday precipitation hours",
+                    min_value=0.0,
+                    max_value=24.0,
+                    step=1.0,
+                    key="mp_yday_precip_hours",
+                )
+                mp_fcst_temp_delta_vs_yday = a_r4[3].number_input(
+                    "Forecast temp delta vs yesterday [norm]",
+                    min_value=-1.0,
+                    max_value=1.0,
+                    step=0.01,
+                    format="%.4f",
+                    key="mp_fcst_temp_delta_vs_yday",
+                )
+
+                a_r5 = st.columns(4)
+                mp_hol_before = a_r5[0].selectbox(
+                    "Day before holiday", options=[0, 1], key="mp_is_day_before_holiday"
+                )
+                mp_hol_after = a_r5[1].selectbox(
+                    "Day after holiday", options=[0, 1], key="mp_is_day_after_holiday"
+                )
+                mp_yr_override = a_r5[2].number_input(
+                    "Year index (-1 = auto, 0=2011, 1=2012)",
+                    min_value=-1,
+                    max_value=1,
+                    step=1,
+                    key="mp_yr_override",
+                )
+                mp_day_idx_override = a_r5[3].number_input(
+                    "Day index (-1 = auto from date)",
+                    min_value=-1,
+                    max_value=800,
+                    step=1,
+                    key="mp_day_index_override",
+                )
+
+                f_c1, f_c2 = st.columns(2)
+                mp_use_custom_feels = f_c1.checkbox(
+                    "Use manual apparent temp [0–1] (unchecked = Steadman formula)",
+                    key="mp_use_custom_feels_like",
+                )
+                mp_fcst_feels_like = f_c2.number_input(
+                    "Manual apparent temp [0–1]",
+                    min_value=0.0,
+                    max_value=1.0,
+                    step=0.01,
+                    format="%.4f",
+                    key="mp_fcst_feels_like",
+                )
+
+            manual_submit = st.form_submit_button(
+                "Predict hourly bike rentals",
+                type="primary",
+                icon=":material/online_prediction:",
+                width="stretch",
+            )
+
+        if manual_submit or "manual_last_result" not in st.session_state:
+            row_payload: dict[str, Any] = {
+                "dteday": mp_date.isoformat(),
+                "hr": int(mp_hr),
+                "holiday": int(mp_holiday),
+                "weathersit": int(mp_ws),
+                "lag_24": float(mp_lag_24),
+                "lag_168": float(mp_lag_168),
+                "prev_day_total": float(mp_prev_day_total),
+            }
+            if mp_work_mode in ("0", "1"):
+                row_payload["workingday"] = int(mp_work_mode)
+            if is_norm_ui:
+                row_payload["fcst_temp"] = float(mp_temp)
+                row_payload["fcst_hum"] = float(mp_hum)
+                row_payload["fcst_windspeed"] = float(mp_wind)
+            else:
+                row_payload["temp_c"] = float(mp_temp)
+                row_payload["hum_pct"] = float(mp_hum)
+                row_payload["windspeed_kmh"] = float(mp_wind)
+
+            if str(mp_lag_mode).startswith("Use all 39"):
+                row_payload.update(
+                    {
+                        "lag_48": float(mp_lag_48),
+                        "lag_72": float(mp_lag_72),
+                        "lag_336": float(mp_lag_336),
+                        "last_obs_23h": float(mp_last_obs_23h),
+                        "prev_day_peak": float(mp_prev_day_peak),
+                        "prev_day_evening_mean": float(mp_prev_day_evening_mean),
+                        "same_hr_mean_7d": float(mp_same_hr_mean_7d),
+                        "same_hr_mean_28d": float(mp_same_hr_mean_28d),
+                        "same_hr_same_worktype_4w": float(mp_same_hr_same_worktype_4w),
+                        "rolling_7d_overall_mean": float(mp_rolling_7d_overall_mean),
+                        "rolling_28d_overall_mean": float(mp_rolling_28d_overall_mean),
+                        "trend_ratio_7d_28d": float(mp_trend_ratio_7d_28d),
+                        "prev_day_casual_share": float(mp_prev_day_casual_share),
+                        "yday_mean_temp": float(mp_yday_mean_temp),
+                        "yday_precip_hours": float(mp_yday_precip_hours),
+                        "fcst_temp_delta_vs_yday": float(mp_fcst_temp_delta_vs_yday),
+                        "is_day_before_holiday": int(mp_hol_before),
+                        "is_day_after_holiday": int(mp_hol_after),
+                    }
+                )
+                if int(mp_yr_override) >= 0:
+                    row_payload["yr"] = int(mp_yr_override)
+                if int(mp_day_idx_override) >= 0:
+                    row_payload["day_index"] = int(mp_day_idx_override)
+                if mp_use_custom_feels:
+                    row_payload["fcst_feels_like"] = float(mp_fcst_feels_like)
+
+            featurized_row, feat_meta = prepare_model_feature_frame(
+                pd.DataFrame([row_payload]),
+                train_stats=train_stats,
+                weather_unit_mode="normalized" if is_norm_ui else "physical",
+            )
+            st.session_state["manual_last_result"] = predict_and_explain_single_row(
+                bundle,
+                featurized_row,
+                derived_fields=feat_meta["derived_fields"],
+                imputed_fields=feat_meta["imputed_fields"],
+            )
+
+        res_single = st.session_state["manual_last_result"]
+        pm1, pm2, pm3, pm4 = st.columns(4)
+        pm1.metric(
+            f"Predicted rentals ({res_single.hour_label})",
+            f"{res_single.y_pred:,.0f} bikes",
+            delta=f"{res_single.weekday_name} hourly prediction",
+            delta_color="off",
+            border=True,
+            height="stretch",
+        )
+        pm2.metric(
+            "80% forecast range",
+            f"{res_single.y_low:,.0f} – {res_single.y_high:,.0f}",
+            delta="Conformal uncertainty band",
+            delta_color="off",
+            border=True,
+            height="stretch",
+        )
+        pm3.metric(
+            "Vs. typical comparable hour",
+            f"{res_single.delta_vs_comparable:+,.0f} bikes",
+            delta=f"Typical {res_single.weekday_name} {res_single.hour_label}: {res_single.comparable_typical:,.0f}",
+            border=True,
+            height="stretch",
+        )
+        pm4.metric(
+            "Scenario confidence",
+            res_single.confidence_level,
+            delta="Tuned LightGBM",
+            delta_color="off",
+            border=True,
+            height="stretch",
+        )
+
+        if res_single.confidence_level == "High":
+            st.success(
+                res_single.confidence_note,
+                title="Custom scenario assessment",
+                icon=":material/check_circle:",
+            )
+        elif res_single.confidence_level == "Moderate":
+            st.warning(
+                res_single.confidence_note,
+                title="Custom scenario assessment",
+                icon=":material/warning:",
+            )
+        else:
+            st.error(
+                res_single.confidence_note,
+                title="Custom scenario assessment",
+                icon=":material/error:",
+            )
+
+        if res_single.drivers:
+            drv_c1, drv_c2 = st.columns([1.0, 1.15])
+            with drv_c1:
+                s_drv_df = pd.DataFrame(
+                    {
+                        "Concept": [d.concept_label for d in reversed(res_single.drivers)],
+                        "Delta": [round(d.rentals_delta, 1) for d in reversed(res_single.drivers)],
+                    }
+                )
+                s_drv_spec: dict[str, Any] = {
+                    "tooltip": {"trigger": "axis"},
+                    "grid": {
+                        "left": "3%",
+                        "right": "8%",
+                        "top": 12,
+                        "bottom": 28,
+                        "containLabel": True,
+                    },
+                    "dataset": {"source": s_drv_df},
+                    "xAxis": {"type": "value", "name": "Rentals delta"},
+                    "yAxis": {"type": "category"},
+                    "series": [
+                        {
+                            "type": "bar",
+                            "encode": {"x": "Delta", "y": "Concept"},
+                            "label": {"show": True, "position": "right"},
+                        }
+                    ],
+                }
+                st.echarts_chart(
+                    s_drv_spec,
+                    height=max(200, 56 + 40 * len(s_drv_df)),
+                    key="manual_single_drivers_chart",
+                    alt=f"Quantified feature concept contributions for custom {res_single.weekday_name} {res_single.hour_label} prediction",
+                )
+            with drv_c2:
+                st.markdown("**Plain-language model drivers (vs. comparable hour)**")
+                for d in res_single.drivers[:5]:
+                    sign = "+" if d.rentals_delta >= 0 else ""
+                    st.markdown(f"- **{d.narrative}** (`{sign}{d.rentals_delta:,.0f}` rentals)")
+
+        if res_single.imputed_fields:
+            st.caption(
+                f"Auto-derived calendar/physics features: `{', '.join(res_single.derived_fields)}`. "
+                f"Baseline-completed fields: `{', '.join(res_single.imputed_fields)}`."
+            )
+        else:
+            st.caption(
+                f"Exact model vector applied (all lag/summary fields supplied; auto-derived trig/feels-like: "
+                f"`{', '.join(res_single.derived_fields) or 'none'}`)."
+            )
+
+        st.divider()
+        st.subheader("Batch Excel prediction (.xlsx upload -> .xlsx download)", anchor=False)
+        st.markdown(
+            "Upload an `.xlsx` workbook containing hourly test feature rows. You can use a "
+            "**simple operator spreadsheet** (`dteday`, `hr`, `temp_c`, `hum_pct`, `windspeed_kmh`, `weathersit`), "
+            "**raw UCI columns**, or **all 39 engineered features**. Any realized target columns are excluded during prediction."
+        )
+
+        simple_xlsx, full_xlsx = get_sample_excel_bytes(train_stats)
+        dl_c1, dl_c2 = st.columns(2)
+        dl_c1.download_button(
+            "Download simple operator template (.xlsx)",
+            data=simple_xlsx,
+            file_name="sample_operator_features_24h.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            icon=":material/download:",
+            key="dl_sample_simple_xlsx",
+            width="stretch",
+        )
+        dl_c2.download_button(
+            "Download held-out test feature sample (.xlsx)",
+            data=full_xlsx,
+            file_name="sample_heldout_test_features_72h.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            icon=":material/download:",
+            key="dl_sample_full_xlsx",
+            width="stretch",
+        )
+
+        up_c1, up_c2 = st.columns([1.65, 1.0], vertical_alignment="bottom")
+        uploaded_xlsx = up_c1.file_uploader(
+            "Upload Excel test feature file (.xlsx)",
+            type=["xlsx"],
+            key="excel_batch_uploader",
+        )
+        excel_unit_mode = up_c2.selectbox(
+            "Weather scale in uploaded Excel",
+            options=["auto", "physical", "normalized"],
+            format_func=lambda v: (
+                "Auto-detect by column names (Recommended)"
+                if v == "auto"
+                else ("Physical (°C, %, km/h)" if v == "physical" else "Normalized UCI [0–1]")
+            ),
+            key="excel_unit_mode",
+        )
+
+        if uploaded_xlsx is not None:
+            try:
+                sheets = inspect_excel_sheets(uploaded_xlsx)
+                chosen_sheet = sheets[0]
+                if len(sheets) > 1:
+                    non_guide = [
+                        s
+                        for s in sheets
+                        if s.lower() not in {"field_guide", "instructions", "summary_and_audit"}
+                    ]
+                    default_idx = sheets.index(non_guide[0]) if non_guide else 0
+                    chosen_sheet = st.selectbox(
+                        "Worksheet to score",
+                        options=sheets,
+                        index=default_idx,
+                        key="excel_sheet_selector",
+                    )
+
+                with st.spinner(
+                    "Validating features and scoring Excel rows with Tuned LightGBM..."
+                ):
+                    batch_res = run_batch_excel_prediction(
+                        bundle=bundle,
+                        excel_source=uploaded_xlsx,
+                        sheet_name=chosen_sheet,
+                        weather_unit_mode=excel_unit_mode,
+                    )
+
+                for warn_msg in batch_res.warnings:
+                    st.warning(warn_msg, title="Input preprocessing note", icon=":material/info:")
+
+                bm1, bm2, bm3, bm4 = st.columns(4)
+                bm1.metric(
+                    "Excel rows predicted",
+                    f"{batch_res.row_count:,}",
+                    delta=f"Sheet: {batch_res.sheet_name}",
+                    delta_color="off",
+                    border=True,
+                    height="stretch",
+                )
+                bm2.metric(
+                    "Total predicted rentals",
+                    f"{batch_res.total_predicted:,.0f}",
+                    delta=f"Mean: {batch_res.mean_predicted:,.1f} / hr",
+                    delta_color="off",
+                    border=True,
+                    height="stretch",
+                )
+                bm3.metric(
+                    "Hourly prediction range",
+                    f"{batch_res.min_predicted:,.0f} – {batch_res.max_predicted:,.0f}",
+                    delta="Min to max predicted bikes",
+                    delta_color="off",
+                    border=True,
+                    height="stretch",
+                )
+                bm4.metric(
+                    "Highest predicted hour",
+                    f"{batch_res.max_predicted:,.0f} bikes",
+                    delta=batch_res.peak_row_summary.rsplit(" (", 1)[0],
+                    delta_color="off",
+                    border=True,
+                    height="stretch",
+                )
+
+                if batch_res.eval_metrics is not None:
+                    st.info(
+                        f"Ground-truth column detected in uploaded sheet (strictly withheld from features). "
+                        f"Post-hoc batch error: **MAE {batch_res.eval_metrics['mae']:.2f}** | "
+                        f"**RMSE {batch_res.eval_metrics['rmse']:.2f}** | "
+                        f"Total actual `{batch_res.eval_metrics['total_actual']:,.0f}` vs. predicted `{batch_res.total_predicted:,.0f}`.",
+                        title="Post-hoc accuracy check",
+                        icon=":material/analytics:",
+                    )
+
+                stem = Path(uploaded_xlsx.name).stem
+                st.download_button(
+                    "Download predicted Excel workbook (.xlsx)",
+                    data=batch_res.output_excel_bytes,
+                    file_name=f"{stem}_predictions.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    type="primary",
+                    icon=":material/download:",
+                    key="download_batch_excel_btn",
+                    width="stretch",
+                )
+
+                if batch_res.row_count <= 96:
+                    preview_df = batch_res.result_df
+                    x_labels = [
+                        f"{str(r.get('dteday', f'R{i + 1}'))} {r['hour_label']}"
+                        if "dteday" in preview_df.columns
+                        else f"Row {i + 1} ({r['hour_label']})"
+                        for i, (_, r) in enumerate(preview_df.iterrows())
+                    ]
+                    batch_chart_df = pd.DataFrame(
+                        {
+                            "Hour": x_labels,
+                            "Low": preview_df["range_low_80"].tolist(),
+                            "Predicted": preview_df["predicted_rentals"].tolist(),
+                            "High": preview_df["range_high_80"].tolist(),
+                        }
+                    )
+                    batch_spec: dict[str, Any] = {
+                        "legend": {"top": 0},
+                        "tooltip": {"trigger": "axis"},
+                        "grid": {
+                            "left": "3%",
+                            "right": "3%",
+                            "bottom": "12%",
+                            "containLabel": True,
+                        },
+                        "dataset": {"source": batch_chart_df},
+                        "xAxis": {"type": "category"},
+                        "yAxis": {"type": "value", "name": "Predicted rentals"},
+                        "series": [
+                            {
+                                "type": "line",
+                                "name": "Predicted rentals",
+                                "smooth": 0.15,
+                                "lineStyle": {"width": 3},
+                                "encode": {"x": "Hour", "y": "Predicted"},
+                            },
+                            {
+                                "type": "line",
+                                "name": "Low (80%)",
+                                "lineStyle": {"type": "dashed", "width": 1.5},
+                                "showSymbol": False,
+                                "encode": {"x": "Hour", "y": "Low"},
+                            },
+                            {
+                                "type": "line",
+                                "name": "High (80%)",
+                                "lineStyle": {"type": "dashed", "width": 1.5},
+                                "showSymbol": False,
+                                "encode": {"x": "Hour", "y": "High"},
+                            },
+                        ],
+                    }
+                    st.echarts_chart(
+                        batch_spec,
+                        height=300,
+                        key="batch_excel_preview_chart",
+                        alt=f"Predicted hourly rentals across {batch_res.row_count} uploaded Excel rows peaking at {batch_res.peak_row_summary}",
+                    )
+
+                st.dataframe(
+                    batch_res.result_df.head(200),
+                    hide_index=True,
+                    alt=f"Preview of Excel predictions ({batch_res.row_count} total rows scored)",
+                )
+                with st.expander("Schema & feature audit details"):
+                    st.markdown(
+                        f"- **Detected schema**: `{batch_res.detected_schema}`\n"
+                        f"- **Weather unit resolution**: `{batch_res.weather_unit_used}`\n"
+                        f"- **Auto-derived columns**: `{', '.join(batch_res.derived_fields) or 'None'}`\n"
+                        f"- **Baseline-imputed columns**: `{', '.join(batch_res.imputed_fields) or 'None'}`"
+                    )
+            except ValueError as exc:
+                st.error(str(exc), title="Unable to score Excel workbook", icon=":material/error:")
+
 st.divider()
 with st.container(border=True):
     foot_top_l, foot_top_r = st.columns([1.2, 1.8], vertical_alignment="center")
@@ -916,6 +1850,14 @@ with st.container(border=True):
             icon=":material/verified:",
             on_click=_switch_tab,
             args=(":material/verified: Explanation check & leakage audit",),
+        )
+        st.button(
+            "Custom & Excel predict",
+            key="footer_nav_custom",
+            type="tertiary",
+            icon=":material/edit_note:",
+            on_click=_switch_tab,
+            args=(":material/edit_note: Custom predict & batch Excel",),
         )
         if st.button(
             "Technical write-up",

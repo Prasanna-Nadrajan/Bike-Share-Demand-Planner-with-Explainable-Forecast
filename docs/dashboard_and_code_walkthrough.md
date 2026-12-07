@@ -78,6 +78,15 @@ Use this guide during live code reviews and walkthrough Q&A to explain every fea
 2. **28-Day Automated Faithfulness & Leakage Audit**
    - Displays batch audit metrics (`0.0001` max additivity error, `0` jargon leaks, `100.0%` counterfactual concordance, `PASSED` zero-leakage check) alongside the full 28-day per-day counterfactual verification table.
 
+### Tab 4 — `Custom predict & batch Excel` (`src/custom_predict.py`)
+1. **Manual Feature Input & Live Single-Hour Prediction (`st.form`)**
+   - Supports one-click sample scenarios (*Morning commute (exact 39 features)*, *Mild afternoon rush*, *Rainy commute*, *Public holiday*) and a live unit toggle (`Physical (°C, %, km/h)` vs. `Normalized UCI [0–1]`).
+   - Core inputs cover Date, Hour (`0–23`), Holiday/Workday schedule, Sky tier (`1–4`), Temp, Humidity, Wind speed, and primary demand lags (`lag_24`, `lag_168`, `prev_day_total`), while an expandable **Advanced overrides** drawer lets technical reviewers inspect or adjust all 39 causal model features.
+   - Displays predicted hourly rentals, 80% conformal band, delta vs. typical comparable hour, confidence badge, and plain-language TreeSHAP drivers.
+2. **Batch Excel Prediction (`.xlsx` Upload -> `.xlsx` Download)**
+   - Provides two ready-to-upload templates (`Download simple operator template (.xlsx)` with a `Field_Guide` tab and `Download held-out test feature sample (.xlsx)` with 72h of 39-feature test inputs).
+   - Accepts simplified operator columns, raw UCI `[0, 1]` columns, or full 39-feature workbooks via `st.file_uploader`, auto-computes derived cyclical/Steadman apparent-temperature features without using any realized target columns, previews hourly curves & rows in the UI, and exports a formatted 2-sheet `.xlsx` workbook (`Predictions` + `Summary_and_Audit`) containing `predicted_rentals`, `range_low_80`, and `range_high_80`.
+
 ### Footer Navigation & Embedded Documentation
 - Quick navigation links (`Daily forecast`, `Model comparison`, `Explanation & leakage audit`) switch tabs programmatically, while `Technical write-up`, `Operations guide`, and `Walkthrough & Q&A` open full-page documentation modals directly inside the live dashboard alongside author attribution (`© Prasanna Nadrajan R · 2026`).
 
